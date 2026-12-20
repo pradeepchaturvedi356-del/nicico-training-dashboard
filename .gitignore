@@ -1,0 +1,25 @@
+# داده‌های حساس پرسنلی و فایل‌های اکسل (هرگز به گیت‌هاب ارسال نشوند)
+excel/
+year_cache/
+streamlit_dashboard/year_cache/
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*.pkl
+
+# خروجی‌های PyInstaller و فایل‌های اجرایی سنگین
+build/
+dist/
+streamlit_dashboard/build/
+streamlit_dashboard/dist/
+*.exe
+
+# فایل‌های کش و محیط پایتون
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+.DS_Store
+Thumbs.db
