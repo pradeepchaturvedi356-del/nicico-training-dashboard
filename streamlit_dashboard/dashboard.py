@@ -36,6 +36,15 @@ ADV_FILTERS = ["گروه آموزشی", "روش آموزش", "نوع دوره", 
                "امور کاربر ایجاد کننده کلاس", rc.C_RESP, rc.C_PLANNER, rc.C_TEACHER]
 ORG_ALL = rc.ORG_COLUMNS + rc.ORG_DETAIL_COLUMNS          # مجتمع ← معاونت ← امور ← قسمت ← واحد
 
+SARCHESHMEH_CREATORS = {
+    "abasi_sah", "abasinasab", "anari_e", "bagherpur_meysam", "esmaeili_mar",
+    "ghalandari_l", "ghanatalnoji_s", "hajhasani_mo", "hasankhani_m", "kazeminejad",
+    "khademi_r", "lotfi", "mahmoudy_a", "masoumi_mo", "mehravar_s", "mirzaee_me",
+    "mohamadi_mostafa", "mohamadizadeh", "poormohamadali_alire", "pouladvand_m",
+    "pouraminaie_ab", "pourbagheri_ha", "pouryousof", "raeisi_mey", "salaki_zohreh",
+    "shahzadpoor", "shaikhakbari", "toraniyan_m", "zeynadini_reza",
+}
+
 
 # ----------------------------------------------------------------------------
 # بارگذاری (با کش)
@@ -275,9 +284,79 @@ with filters_box:
                 width="stretch",
             )
 
+    sarcheshmeh_creators = [c for c in creators_all if str(c).strip().lower() in SARCHESHMEH_CREATORS]
+    other_creators = [c for c in creators_all if str(c).strip().lower() not in SARCHESHMEH_CREATORS]
+
+    _ctab_file_key = f"creator_tab_init_{file_key}"
+    _ms_sar_key = f"creators_ms_sar_{file_key}"
+    _ms_oth_key = f"creators_ms_oth_{file_key}"
+    if _ctab_file_key not in st.session_state:
+        st.session_state[_ctab_file_key] = True
+        st.session_state["creator_tab"] = "sarcheshmeh" if sarcheshmeh_creators else "other"
+        st.session_state["creator_all_mode"] = False
+        st.session_state[_ms_sar_key] = list(sarcheshmeh_creators)
+        st.session_state[_ms_oth_key] = list(other_creators)
+
+    def _pick_creator_tab(tab_name):
+        st.session_state["creator_tab"] = tab_name
+        st.session_state["creator_all_mode"] = False
+        if tab_name == "sarcheshmeh":
+            st.session_state[_ms_sar_key] = list(sarcheshmeh_creators)
+        else:
+            st.session_state[_ms_oth_key] = list(other_creators)
+
+    def _pick_all_creators():
+        st.session_state["creator_all_mode"] = True
+
     with st.expander("ایجاد کنندگان", expanded=False, key="sb_exp_creators"):
-        creators = st.multiselect(f"ایجادکنندگان کلاس ({len(creators_all)})", creators_all, default=creators_all,
-                                  label_visibility="collapsed")
+        cur_ctab = st.session_state.get("creator_tab", "sarcheshmeh")
+        all_mode = st.session_state.get("creator_all_mode", False)
+        with st.container(key="creator_tabs_wrap", gap=None):
+            ct1, ct2 = st.columns(2)
+            ct1.button(
+                f"حوزه سرچشمه ({len(sarcheshmeh_creators)})",
+                key="creator_tab_sarcheshmeh",
+                type="primary" if (not all_mode and cur_ctab == "sarcheshmeh") else "secondary",
+                disabled=not sarcheshmeh_creators,
+                on_click=_pick_creator_tab,
+                args=("sarcheshmeh",),
+                width="stretch",
+            )
+            ct2.button(
+                f"دیگر حوزه‌ها ({len(other_creators)})",
+                key="creator_tab_other",
+                type="primary" if (not all_mode and cur_ctab == "other") else "secondary",
+                disabled=not other_creators,
+                on_click=_pick_creator_tab,
+                args=("other",),
+                width="stretch",
+            )
+        if all_mode:
+            creators = list(creators_all)
+            st.caption(f"همه ایجادکنندگان هر دو حوزه انتخاب شده‌اند ({len(creators)} نفر).")
+        elif cur_ctab == "sarcheshmeh":
+            creators = st.multiselect(
+                "ایجادکنندگان حوزه سرچشمه",
+                sarcheshmeh_creators,
+                key=_ms_sar_key,
+                label_visibility="collapsed",
+            )
+            st.caption(f"حوزه سرچشمه: {len(creators)} از {len(sarcheshmeh_creators)} ایجادکننده انتخاب شده")
+        else:
+            creators = st.multiselect(
+                "ایجادکنندگان دیگر حوزه‌ها",
+                other_creators,
+                key=_ms_oth_key,
+                label_visibility="collapsed",
+            )
+            st.caption(f"دیگر حوزه‌ها: {len(creators)} از {len(other_creators)} ایجادکننده انتخاب شده")
+        if sarcheshmeh_creators and other_creators and not all_mode:
+            st.button(
+                f"انتخاب همه حوزه‌ها ({len(creators_all)})",
+                key="creator_all_btn",
+                on_click=_pick_all_creators,
+                width="stretch",
+            )
 
     with st.expander("شرکت کنندگان", expanded=False, key="sb_exp_scope"):
         with st.container(key="scope_cards_wrap", gap="small"):
@@ -367,6 +446,9 @@ if d.empty:
     st.stop()
 
 chip_list = [(f"{start_date} تا {end_date}", ""), (basis_short, "muted"), (scope.split(" (")[0], "muted"), (f"{len(d):,} ردیف", "muted")]
+if not st.session_state.get("creator_all_mode", False) and len(creators) < len(creators_all):
+    _ct_lbl = "حوزه سرچشمه" if st.session_state.get("creator_tab") == "sarcheshmeh" else "دیگر حوزه‌ها"
+    chip_list.append((f"{_ct_lbl}: {len(creators)} ایجادکننده", ""))
 chip_list += [(f, "") for f in active_filters]
 if excluded_hours:
     chip_list.append((f"{excluded_hours:,} نفرساعت غیرکارکنان خارج از محاسبه", "warn"))

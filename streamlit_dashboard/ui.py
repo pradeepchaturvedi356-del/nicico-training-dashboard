@@ -298,7 +298,7 @@ a { color: var(--cu-copper-700); } a:hover { color: var(--cu-copper-600); }
     white-space: pre-line !important;
 }
 .st-key-brand_toggle_btn button p::after {
-    content: "\A امور آموزش و توسعه شایستگی";
+    content: "\\A امور آموزش و توسعه شایستگی";
     font-size: .71rem;
     font-weight: 700;
     color: var(--cu-copper-700);
@@ -693,6 +693,57 @@ a { color: var(--cu-copper-700); } a:hover { color: var(--cu-copper-600); }
 [class*="st-key-scope_pill_"] button[kind="primary"] [data-testid="stIconMaterial"],
 [class*="st-key-scope_pill_"] button[data-testid="stBaseButton-primary"] [data-testid="stIconMaterial"] {
     color: #FFFFFF !important;
+}
+
+/* ===== دو تب انتخاب حوزه در بخش «ایجاد کنندگان» (حوزه سرچشمه / دیگر حوزه‌ها) ===== */
+.st-key-creator_tabs_wrap {
+    background: var(--cu-sky-50);
+    border: 1px solid var(--cu-border);
+    border-radius: 15px;
+    padding: .28rem;
+    margin-bottom: .45rem;
+}
+.st-key-creator_tabs_wrap [data-testid="stHorizontalBlock"] {
+    gap: .28rem !important;
+}
+[class*="st-key-creator_tab_"] button {
+    min-height: 36px !important;
+    padding: .28rem .4rem !important;
+    border-radius: 11px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--cu-soft) !important;
+    box-shadow: none !important;
+    transition: all .15s ease !important;
+}
+[class*="st-key-creator_tab_"] button:hover {
+    background: rgba(255, 255, 255, .9) !important;
+    color: var(--cu-copper-700) !important;
+    border-color: var(--cu-copper-200) !important;
+}
+[class*="st-key-creator_tab_"] button p {
+    font-size: .75rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+[class*="st-key-creator_tab_"] button[kind="primary"],
+[class*="st-key-creator_tab_"] button[data-testid="stBaseButton-primary"] {
+    background: var(--cu-grad-copper) !important;
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 11px rgba(176, 78, 42, .25) !important;
+}
+[class*="st-key-creator_tab_"] button[kind="primary"] *,
+[class*="st-key-creator_tab_"] button[data-testid="stBaseButton-primary"] * {
+    color: #FFFFFF !important;
+}
+.st-key-creator_all_btn button {
+    min-height: 32px !important;
+    padding: .2rem .6rem !important;
+    border-radius: 10px !important;
+    font-size: .74rem !important;
+    margin-top: .2rem !important;
 }
 [data-testid="stSidebar"] [data-baseweb="input"],
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
