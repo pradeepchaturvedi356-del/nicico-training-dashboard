@@ -1,0 +1,584 @@
+<div id="cuCalSearchSection" class="cu-cal-search-section">
+  <div class="cu-cal-search-panel">
+    <div class="cu-cal-search-head">
+      <div class="cu-cal-search-title-wrap">
+        <span class="cu-cal-search-icon-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <div>
+          <h2 class="cu-cal-title" style="font-size:18px;">جست‌وجوی کلاس‌ها و دوره‌های تقویم آموزشی</h2>
+          <p class="cu-cal-subtitle">خواندن خودکار از فایل اکسل تقویم جامع و نمایش جزئیات کامل کلاس‌ها</p>
+        </div>
+      </div>
+      <span id="cuCalLoadStatus" class="cu-cal-search-status">در حال بارگذاری اطلاعات تقویم...</span>
+    </div>
+
+    <div class="cu-cal-search-controls">
+      <div class="cu-cal-input-wrap">
+        <span class="cu-cal-input-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="cuCalSearchInput" class="cu-cal-input" placeholder="نام دوره، کد کلاس یا نام استاد را بنویسید (مثلاً: خوردگی، ایمنی، PLC)..." autocomplete="off" />
+        <button type="button" id="cuCalClearBtn" class="cu-cal-clear-btn" aria-label="پاک کردن جست‌وجو">×</button>
+      </div>
+
+      <div id="cuCalDeptDd" class="cu-dd">
+        <button type="button" id="cuCalDeptBtn" class="cu-dd-btn" aria-haspopup="listbox" aria-expanded="false">
+          <span class="cu-dd-main">
+            <span class="cu-dd-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <span id="cuCalDeptLabel" class="cu-dd-label">همه گروه‌ها (۸ گروه)</span>
+          </span>
+          <span class="cu-dd-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div id="cuCalDeptMenu" class="cu-dd-menu" role="listbox">
+          <button type="button" class="cu-dd-opt is-selected" data-val="">همه گروه‌ها (۸ گروه)</button>
+          <button type="button" class="cu-dd-opt" data-val="SA">گروه ایمنی و بهداشت</button>
+          <button type="button" class="cu-dd-opt" data-val="EL">گروه برق و ابزار دقیق</button>
+          <button type="button" class="cu-dd-opt" data-val="IN,OF">گروه صنایع، اداری و مالی</button>
+          <button type="button" class="cu-dd-opt" data-val="LA,FA">گروه زبان خارجی</button>
+          <button type="button" class="cu-dd-opt" data-val="MT">گروه شیمی و متالورژی</button>
+          <button type="button" class="cu-dd-opt" data-val="CO">گروه کامپیوتر</button>
+          <button type="button" class="cu-dd-opt" data-val="MI">گروه معدن و کانه‌آرایی</button>
+          <button type="button" class="cu-dd-opt" data-val="ME">گروه مکانیک و هیدرولیک</button>
+        </div>
+      </div>
+
+      <div id="cuCalFileDd" class="cu-dd">
+        <button type="button" id="cuCalFileBtn" class="cu-dd-btn" aria-haspopup="listbox" aria-expanded="false">
+          <span class="cu-dd-main">
+            <span class="cu-dd-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span id="cuCalFileLabel" class="cu-dd-label">تقویم آموزشی</span>
+          </span>
+          <span class="cu-dd-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div id="cuCalFileMenu" class="cu-dd-menu" role="listbox"></div>
+      </div>
+    </div>
+
+    <div class="cu-cal-quick-row">
+      <span class="cu-cal-quick-label">دسترسی سریع:</span>
+      <button type="button" class="cu-cal-chip-btn" data-mode="running">در حال اجرا</button>
+      <button type="button" class="cu-cal-chip-btn" data-mode="planned">برنامه‌ریزی شده</button>
+      <button type="button" class="cu-cal-chip-btn" data-mode="all">نمایش همه کلاس‌ها</button>
+      <button type="button" class="cu-cal-chip-btn" data-kw="ایمنی">ایمنی</button>
+      <button type="button" class="cu-cal-chip-btn" data-kw="PLC">PLC</button>
+      <button type="button" class="cu-cal-chip-btn" data-kw="خوردگی">خوردگی</button>
+      <button type="button" class="cu-cal-chip-btn" data-kw="جوشکاری">جوشکاری</button>
+    </div>
+
+    <div id="cuCalResultsWrap" class="cu-cal-res-wrap" style="display:none;">
+      <div class="cu-cal-res-meta">
+        <span id="cuCalResultsCount"></span>
+        <button type="button" id="cuCalResetFilters" class="cu-cal-reset-link">بستن / پاک‌کردن فیلتر</button>
+      </div>
+      <div id="cuCalResultsGrid" class="cu-cal-res-grid"></div>
+      <div id="cuCalMoreWrap" class="cu-cal-more-wrap" style="display:none;">
+        <button type="button" id="cuCalMoreBtn" class="cu-cta-dark">نمایش کلاس‌های بیشتر ↓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var sec = document.getElementById("cuCalSearchSection");
+  var topHost = document.getElementById("es-content-top");
+  if (sec && topHost && topHost.firstChild) {
+    topHost.insertBefore(sec, topHost.firstChild);
+  }
+
+  var statusEl = document.getElementById("cuCalLoadStatus");
+  var inputEl = document.getElementById("cuCalSearchInput");
+  var clearBtn = document.getElementById("cuCalClearBtn");
+  var deptDd = document.getElementById("cuCalDeptDd");
+  var deptBtn = document.getElementById("cuCalDeptBtn");
+  var deptLabel = document.getElementById("cuCalDeptLabel");
+  var deptMenu = document.getElementById("cuCalDeptMenu");
+  var fileDd = document.getElementById("cuCalFileDd");
+  var fileBtn = document.getElementById("cuCalFileBtn");
+  var fileLabel = document.getElementById("cuCalFileLabel");
+  var fileMenu = document.getElementById("cuCalFileMenu");
+  var resWrap = document.getElementById("cuCalResultsWrap");
+  var resCount = document.getElementById("cuCalResultsCount");
+  var resGrid = document.getElementById("cuCalResultsGrid");
+  var moreWrap = document.getElementById("cuCalMoreWrap");
+  var moreBtn = document.getElementById("cuCalMoreBtn");
+  var resetBtn = document.getElementById("cuCalResetFilters");
+  var chipBtns = Array.prototype.slice.call(document.querySelectorAll(".cu-cal-chip-btn"));
+
+  var allRows = [];
+  var filteredRows = [];
+  var visibleLimit = 18;
+  var activeMode = "";
+  var selectedDept = "";
+  var selectedFileUrl = "";
+  var cacheByUrl = {};
+
+  function norm(str) {
+    if (str == null) return "";
+    return String(str)
+      .replace(/[\u064A\u0649]/g, "\u06CC")
+      .replace(/\u0643/g, "\u06A9")
+      .replace(/\u200C/g, " ")
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function colIndex(ref) {
+    var m = /^([A-Z]+)/i.exec(ref || "A1");
+    var s = m ? m[1].toUpperCase() : "A";
+    var idx = 0;
+    for (var i = 0; i < s.length; i++) {
+      idx = idx * 26 + (s.charCodeAt(i) - 64);
+    }
+    return idx - 1;
+  }
+
+  function deptFromCode(code) {
+    var p = String(code || "").trim().slice(0, 2).toUpperCase();
+    var map = {
+      SA: { key: "SA", label: "ایمنی و بهداشت" },
+      EL: { key: "EL", label: "برق و ابزار دقیق" },
+      IN: { key: "IN,OF", label: "صنایع، اداری و مالی" },
+      OF: { key: "IN,OF", label: "صنایع، اداری و مالی" },
+      LA: { key: "LA,FA", label: "زبان خارجی" },
+      FA: { key: "LA,FA", label: "زبان خارجی" },
+      MT: { key: "MT", label: "شیمی و متالورژی" },
+      CO: { key: "CO", label: "کامپیوتر" },
+      MI: { key: "MI", label: "معدن و کانه‌آرایی" },
+      ME: { key: "ME", label: "مکانیک و هیدرولیک" }
+    };
+    return map[p] || { key: "OTHER", label: "دوره تخصصی" };
+  }
+
+  async function readZip(buffer) {
+    var bytes = new Uint8Array(buffer);
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var td = new TextDecoder("utf-8");
+    var eocd = -1;
+    for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
+        eocd = i;
+        break;
+      }
+    }
+    if (eocd < 0) throw new Error("فایل اکسل معتبر نیست");
+    var count = view.getUint16(eocd + 10, true);
+    var pos = view.getUint32(eocd + 16, true);
+    var entries = {};
+    for (var j = 0; j < count; j++) {
+      if (view.getUint32(pos, true) !== 0x02014b50) break;
+      var method = view.getUint16(pos + 10, true);
+      var compSize = view.getUint32(pos + 20, true);
+      var nameLen = view.getUint16(pos + 28, true);
+      var extraLen = view.getUint16(pos + 30, true);
+      var commentLen = view.getUint16(pos + 32, true);
+      var lho = view.getUint32(pos + 42, true);
+      var name = td.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+      entries[name] = { method: method, compSize: compSize, lho: lho };
+      pos += 46 + nameLen + extraLen + commentLen;
+    }
+
+    async function readText(name) {
+      var e = entries[name];
+      if (!e) return "";
+      var lNameLen = view.getUint16(e.lho + 26, true);
+      var lExtraLen = view.getUint16(e.lho + 28, true);
+      var start = e.lho + 30 + lNameLen + lExtraLen;
+      var slice = bytes.subarray(start, start + e.compSize);
+      if (e.method === 0) return td.decode(slice);
+      if (e.method === 8) {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error("مرورگر قدیمی است");
+        }
+        var ds = new DecompressionStream("deflate-raw");
+        var stream = new Blob([slice]).stream().pipeThrough(ds);
+        return await new Response(stream).text();
+      }
+      throw new Error("روش فشرده‌سازی پشتیبانی نمی‌شود");
+    }
+
+    return { entries: entries, readText: readText };
+  }
+
+  function parseRowsFromXml(sheetXml, strings) {
+    var doc = new DOMParser().parseFromString(sheetXml, "text/xml");
+    var rowEls = doc.getElementsByTagName("row");
+    var rawRows = [];
+    for (var r = 0; r < rowEls.length; r++) {
+      var rec = {};
+      var hasVal = false;
+      var cells = rowEls[r].getElementsByTagName("c");
+      for (var c = 0; c < cells.length; c++) {
+        var cell = cells[c];
+        var ci = colIndex(cell.getAttribute("r"));
+        var t = cell.getAttribute("t") || "";
+        var val = "";
+        if (t === "inlineStr") {
+          var ts = cell.getElementsByTagName("t");
+          for (var k = 0; k < ts.length; k++) val += ts[k].textContent || "";
+        } else {
+          var vEls = cell.getElementsByTagName("v");
+          if (vEls.length && vEls[0].textContent != null) {
+            var raw = vEls[0].textContent;
+            val = t === "s" ? (strings[parseInt(raw, 10)] || "") : raw;
+          }
+        }
+        val = val.replace(/\s+/g, " ").trim();
+        if (val) hasVal = true;
+        rec[ci] = val;
+      }
+      if (hasVal) rawRows.push(rec);
+    }
+    return rawRows;
+  }
+
+  function mapHeaderColumns(rawRows) {
+    var headerIdx = -1;
+    var cols = {};
+    for (var i = 0; i < Math.min(rawRows.length, 10); i++) {
+      var row = rawRows[i];
+      var keys = Object.keys(row);
+      var foundCourse = false;
+      var foundCode = false;
+      for (var k = 0; k < keys.length; k++) {
+        var label = norm(row[keys[k]]);
+        if (label.indexOf("نام دوره") >= 0) foundCourse = true;
+        if (label.indexOf("کد کلاس") >= 0) foundCode = true;
+      }
+      if (foundCourse || foundCode) {
+        headerIdx = i;
+        for (var k2 = 0; k2 < keys.length; k2++) {
+          var idx = keys[k2];
+          var h = norm(row[idx]);
+          if (h === "ردیف") cols.rowNo = idx;
+          else if (h.indexOf("کد کلاس") >= 0) cols.code = idx;
+          else if (h.indexOf("نام دوره") >= 0) cols.course = idx;
+          else if (h.indexOf("تاریخ شروع") >= 0) cols.start = idx;
+          else if (h.indexOf("تاریخ پایان") >= 0) cols.end = idx;
+          else if (h.indexOf("تعداد فراگیر") >= 0) cols.students = idx;
+          else if (h === "مدت") cols.duration = idx;
+          else if (h === "گروه") cols.group = idx;
+          else if (h === "استاد") cols.teacher = idx;
+          else if (h.indexOf("برنامه ریز") >= 0) cols.planner = idx;
+          else if (h.indexOf("مسئول اجرا") >= 0) cols.executor = idx;
+          else if (h.indexOf("برگزار کننده") >= 0) cols.organizer = idx;
+          else if (h.indexOf("درخواست آموزش") >= 0) cols.requestType = idx;
+          else if (h.indexOf("وضعیت کلاس") >= 0) cols.status = idx;
+          else if (h.indexOf("وضعیت پایان") >= 0) cols.endStatus = idx;
+          else if (h.indexOf("ارسال پیام") >= 0) cols.msg = idx;
+        }
+        break;
+      }
+    }
+    if (headerIdx < 0) return [];
+
+    var out = [];
+    for (var r = headerIdx + 1; r < rawRows.length; r++) {
+      var rowObj = rawRows[r];
+      var course = (cols.course != null ? rowObj[cols.course] : "") || "";
+      var code = (cols.code != null ? rowObj[cols.code] : "") || "";
+      if (!course && !code) continue;
+      var dept = deptFromCode(code);
+      var item = {
+        rowNo: (cols.rowNo != null ? rowObj[cols.rowNo] : "") || String(out.length + 1),
+        code: code,
+        course: course,
+        start: (cols.start != null ? rowObj[cols.start] : "") || "-",
+        end: (cols.end != null ? rowObj[cols.end] : "") || "-",
+        students: (cols.students != null ? rowObj[cols.students] : "") || "0",
+        duration: (cols.duration != null ? rowObj[cols.duration] : "") || "-",
+        group: (cols.group != null ? rowObj[cols.group] : "") || "-",
+        teacher: (cols.teacher != null ? rowObj[cols.teacher] : "") || "تعیین نشده",
+        planner: (cols.planner != null ? rowObj[cols.planner] : "") || "-",
+        executor: (cols.executor != null ? rowObj[cols.executor] : "") || "-",
+        organizer: (cols.organizer != null ? rowObj[cols.organizer] : "") || "-",
+        requestType: (cols.requestType != null ? rowObj[cols.requestType] : "") || "-",
+        status: (cols.status != null ? rowObj[cols.status] : "") || "-",
+        endStatus: (cols.endStatus != null ? rowObj[cols.endStatus] : "") || "-",
+        msg: (cols.msg != null ? rowObj[cols.msg] : "") || "-",
+        deptKey: dept.key,
+        deptLabel: dept.label
+      };
+      item.statusNorm = norm(item.status);
+      item.searchBlob = norm([item.course, item.code, item.teacher, item.deptLabel, item.organizer].join(" "));
+      out.push(item);
+    }
+    return out;
+  }
+
+  async function loadXlsx(url) {
+    if (cacheByUrl[url]) return cacheByUrl[url];
+    statusEl.textContent = "در حال خواندن فایل اکسل...";
+    var resp = await fetch(url);
+    if (!resp.ok) throw new Error("خطا در دریافت فایل اکسل (" + resp.status + ")");
+    var buf = await resp.arrayBuffer();
+    var zip = await readZip(buf);
+
+    var wbDoc = new DOMParser().parseFromString(await zip.readText("xl/workbook.xml"), "text/xml");
+    var relDoc = new DOMParser().parseFromString(await zip.readText("xl/_rels/workbook.xml.rels"), "text/xml");
+    var relMap = {};
+    var rels = relDoc.getElementsByTagName("Relationship");
+    for (var i = 0; i < rels.length; i++) {
+      relMap[rels[i].getAttribute("Id")] = rels[i].getAttribute("Target");
+    }
+
+    var sheets = wbDoc.getElementsByTagName("sheet");
+    var chosenTarget = "";
+    for (var s = 0; s < sheets.length; s++) {
+      var sName = norm(sheets[s].getAttribute("name"));
+      var rId = sheets[s].getAttribute("r:id") || sheets[s].getAttribute("id");
+      var target = "xl/" + String(relMap[rId] || "").replace(/^\/+/, "").replace(/^xl\//, "");
+      if (s === 0) chosenTarget = target;
+      if (sName.indexOf("گزارش کلی") >= 0) {
+        chosenTarget = target;
+        break;
+      }
+    }
+
+    var strings = [];
+    var ssXml = await zip.readText("xl/sharedStrings.xml");
+    if (ssXml) {
+      var ssDoc = new DOMParser().parseFromString(ssXml, "text/xml");
+      var siEls = ssDoc.getElementsByTagName("si");
+      for (var x = 0; x < siEls.length; x++) {
+        var txt = "";
+        var tEls = siEls[x].getElementsByTagName("t");
+        for (var y = 0; y < tEls.length; y++) txt += tEls[y].textContent || "";
+        strings.push(txt);
+      }
+    }
+
+    var sheetXml = await zip.readText(chosenTarget);
+    var rows = mapHeaderColumns(parseRowsFromXml(sheetXml, strings));
+    cacheByUrl[url] = rows;
+    return rows;
+  }
+
+  function renderResults() {
+    var slice = filteredRows.slice(0, visibleLimit);
+    resWrap.style.display = "block";
+    resCount.textContent = filteredRows.length + " کلاس یافت شد" + (filteredRows.length > visibleLimit ? " (نمایش " + slice.length + " مورد اول)" : "");
+
+    if (!slice.length) {
+      resGrid.innerHTML = '<div class="cu-cal-empty" style="grid-column:1/-1;">هیچ کلاسی با عبارت یا فیلتر انتخاب‌شده پیدا نشد.</div>';
+      moreWrap.style.display = "none";
+      return;
+    }
+
+    resGrid.innerHTML = slice.map(function (c) {
+      var isRunning = c.statusNorm.indexOf("در حال اجرا") >= 0;
+      var statusClass = isRunning ? "is-running" : "is-planned";
+      return (
+        '<div class="cu-cal-res-card">' +
+          '<div class="cu-res-top">' +
+            '<div class="cu-res-badges">' +
+              '<span class="cu-pill-sky">' + esc(c.deptLabel) + '</span>' +
+              '<span class="cu-res-status ' + statusClass + '">' + esc(c.status) + '</span>' +
+            '</div>' +
+            '<span class="cu-res-code">' + esc(c.code) + '</span>' +
+          '</div>' +
+          '<h3 class="cu-res-title">' + esc(c.course) + '</h3>' +
+          '<div class="cu-res-info-grid">' +
+            '<div class="cu-res-field"><span class="cu-res-field-label">تاریخ شروع تا پایان</span><span class="cu-res-field-val">' + esc(c.start) + ' تا ' + esc(c.end) + '</span></div>' +
+            '<div class="cu-res-field"><span class="cu-res-field-label">مدت و گروه</span><span class="cu-res-field-val">' + esc(c.duration) + ' ساعت • گروه ' + esc(c.group) + '</span></div>' +
+            '<div class="cu-res-field"><span class="cu-res-field-label">استاد دوره</span><span class="cu-res-field-val">' + esc(c.teacher) + '</span></div>' +
+            '<div class="cu-res-field"><span class="cu-res-field-label">تعداد فراگیران</span><span class="cu-res-field-val">' + esc(c.students) + ' نفر</span></div>' +
+          '</div>' +
+          '<details class="cu-res-details">' +
+            '<summary>مشاهده جزئیات کامل ردیف اکسل (ردیف ' + esc(c.rowNo) + ') ▾</summary>' +
+            '<div class="cu-res-details-grid">' +
+              '<div class="cu-res-field"><span class="cu-res-field-label">مسئول برنامه‌ریز</span><span class="cu-res-field-val">' + esc(c.planner) + '</span></div>' +
+              '<div class="cu-res-field"><span class="cu-res-field-label">مسئول اجرا</span><span class="cu-res-field-val">' + esc(c.executor) + '</span></div>' +
+              '<div class="cu-res-field"><span class="cu-res-field-label">برگزارکننده</span><span class="cu-res-field-val">' + esc(c.organizer) + '</span></div>' +
+              '<div class="cu-res-field"><span class="cu-res-field-label">نوع درخواست</span><span class="cu-res-field-val">' + esc(c.requestType) + '</span></div>' +
+            '</div>' +
+          '</details>' +
+        '</div>'
+      );
+    }).join("");
+
+    moreWrap.style.display = filteredRows.length > visibleLimit ? "block" : "none";
+  }
+
+  function applyFilters() {
+    var qRaw = inputEl.value;
+    var q = norm(qRaw);
+    var dept = selectedDept;
+    clearBtn.classList.toggle("is-visible", qRaw.length > 0);
+
+    var hasFilter = q.length > 0 || dept !== "" || activeMode !== "";
+    if (!hasFilter) {
+      resWrap.style.display = "none";
+      return;
+    }
+
+    var terms = q ? q.split(" ").filter(Boolean) : [];
+    filteredRows = allRows.filter(function (item) {
+      if (dept && item.deptKey !== dept) return false;
+      if (activeMode === "running" && item.statusNorm.indexOf("در حال اجرا") < 0) return false;
+      if (activeMode === "planned" && item.statusNorm.indexOf("برنامه ریزی") < 0) return false;
+      for (var t = 0; t < terms.length; t++) {
+        if (item.searchBlob.indexOf(terms[t]) < 0) return false;
+      }
+      return true;
+    });
+
+    visibleLimit = 18;
+    renderResults();
+  }
+
+  function closeDropdowns(exceptDd) {
+    [deptDd, fileDd].forEach(function (dd) {
+      if (dd && dd !== exceptDd) {
+        dd.classList.remove("is-open");
+        var b = dd.querySelector(".cu-dd-btn");
+        if (b) b.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function clearAll() {
+    inputEl.value = "";
+    selectedDept = "";
+    deptLabel.textContent = "همه گروه‌ها (۸ گروه)";
+    deptMenu.querySelectorAll(".cu-dd-opt").forEach(function (o, i) {
+      o.classList.toggle("is-selected", i === 0);
+    });
+    activeMode = "";
+    chipBtns.forEach(function (b) { b.classList.remove("is-active"); });
+    clearBtn.classList.remove("is-visible");
+    resWrap.style.display = "none";
+  }
+
+  function initFileList() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".cu-archive-card"));
+    var options = [];
+    cards.forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (/\.xlsx(\?|$)/i.test(href)) {
+        var titleEl = a.querySelector(".cu-archive-title");
+        var label = titleEl ? titleEl.textContent.trim() : href.split("/").pop();
+        options.push({ url: href, label: label });
+      }
+    });
+
+    var fallbackUrl = "/uploads/42/2026/Dec/02/" + encodeURIComponent("گزارش تقویم 1405 شش ماه اول 8مهر.xlsx");
+    if (!options.length) {
+      options.push({ url: fallbackUrl, label: "نیم سال دوم 1405" });
+    }
+
+    // Order newest first (CMS renders oldest->newest in #539)
+    options.reverse();
+    selectedFileUrl = options[0].url;
+    fileLabel.textContent = "تقویم: " + options[0].label;
+    fileMenu.innerHTML = options.map(function (o, i) {
+      return '<button type="button" class="cu-dd-opt' + (i === 0 ? ' is-selected' : '') + '" data-val="' + esc(o.url) + '" data-label="تقویم: ' + esc(o.label) + '">تقویم: ' + esc(o.label) + '</button>';
+    }).join("");
+  }
+
+  async function selectCalendar(url) {
+    try {
+      allRows = await loadXlsx(url);
+      statusEl.textContent = allRows.length + " کلاس آماده جست‌وجو";
+      applyFilters();
+    } catch (err) {
+      statusEl.textContent = err && err.message ? err.message : "خطا در بارگذاری فایل";
+    }
+  }
+
+  var debounceTimer = null;
+  inputEl.addEventListener("input", function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyFilters, 140);
+  });
+
+  clearBtn.addEventListener("click", function () {
+    inputEl.value = "";
+    applyFilters();
+    inputEl.focus();
+  });
+
+  deptBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !deptDd.classList.contains("is-open");
+    closeDropdowns(deptDd);
+    deptDd.classList.toggle("is-open", willOpen);
+    deptBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+
+  fileBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !fileDd.classList.contains("is-open");
+    closeDropdowns(fileDd);
+    fileDd.classList.toggle("is-open", willOpen);
+    fileBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+
+  deptMenu.addEventListener("click", function (e) {
+    var opt = e.target.closest(".cu-dd-opt");
+    if (!opt) return;
+    selectedDept = opt.getAttribute("data-val") || "";
+    deptLabel.textContent = opt.textContent.trim();
+    deptMenu.querySelectorAll(".cu-dd-opt").forEach(function (o) { o.classList.toggle("is-selected", o === opt); });
+    closeDropdowns(null);
+    applyFilters();
+  });
+
+  fileMenu.addEventListener("click", function (e) {
+    var opt = e.target.closest(".cu-dd-opt");
+    if (!opt) return;
+    var url = opt.getAttribute("data-val") || "";
+    if (!url) return;
+    selectedFileUrl = url;
+    fileLabel.textContent = opt.getAttribute("data-label") || opt.textContent.trim();
+    fileMenu.querySelectorAll(".cu-dd-opt").forEach(function (o) { o.classList.toggle("is-selected", o === opt); });
+    closeDropdowns(null);
+    selectCalendar(url);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".cu-dd")) closeDropdowns(null);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeDropdowns(null);
+  });
+
+  resetBtn.addEventListener("click", clearAll);
+  moreBtn.addEventListener("click", function () {
+    visibleLimit += 18;
+    renderResults();
+  });
+
+  chipBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-mode");
+      var kw = btn.getAttribute("data-kw");
+      if (mode) {
+        var same = activeMode === mode;
+        activeMode = same ? "" : mode;
+        chipBtns.forEach(function (b) { if (b.getAttribute("data-mode")) b.classList.remove("is-active"); });
+        if (!same) btn.classList.add("is-active");
+      } else if (kw) {
+        inputEl.value = kw;
+      }
+      applyFilters();
+    });
+  });
+
+  initFileList();
+  if (selectedFileUrl) selectCalendar(selectedFileUrl);
+})();
+</script>

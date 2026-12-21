@@ -1,0 +1,855 @@
+<div id="cuOfflineApp" class="cu-off-wrap"></div>
+
+<script>
+(function () {
+  var root = document.getElementById("cuOfflineApp");
+  if (!root) return;
+
+  var isLocal =
+    location.protocol === "file:" ||
+    location.hostname === "127.0.0.1" ||
+    location.hostname === "localhost";
+  var coverBase = isLocal ? "assets/" : "uploads/42/html/assets/images/courses/";
+
+  function fixUrl(u) {
+    if (!u) return "";
+    u = String(u).trim();
+    u = u.replace(/^\/+(https?:\/\/)/i, "$1");
+    u = u.replace(/^https?:\/\/training\.nicico\.ir\/+(https?:\/\/)/i, "$1");
+    u = u.replace(/^\/+uploads\//i, "/uploads/");
+    if (/^https?:\/\//i.test(u)) return u;
+    if (isLocal) return u.charAt(0) === "/" ? u : "/" + u;
+    return u.charAt(0) === "/" ? location.origin + u : location.origin + "/" + u;
+  }
+
+  function cUrl(file) {
+    return isLocal ? "assets/" + file : fixUrl(coverBase + file);
+  }
+
+  /* ========================================================================
+     مدیریت دوره‌ها و ویدیوهای آموزش آفلاین
+     برای افزودن دوره جدید، یک آبجکت مطابق ساختار زیر به آرایه COURSES اضافه کنید.
+     ======================================================================== */
+  var COURSES = [
+    {
+      id: "imeni",
+      title: "دوره جامع ایمنی پیمانکاران",
+      category: "ایمنی و بهداشت (HSE)",
+      instructor: "مهندس صالح‌آبادی",
+      level: "کاربردی و الزامی",
+      cover: cUrl("course-09-contractor-safety.jpg"),
+      summary:
+        "آموزش گام‌به‌گام الزامات ایمنی محیط کار، ارزیابی ریسک، تجهیزات حفاظت فردی، خطرات مکانیکی و کار در ارتفاع ویژه پیمانکاران مجتمع مس سرچشمه.",
+      resources: [],
+      chapters: [
+        {
+          title: "فصل اول: مبانی ایمنی، ریسک و حفاظت فردی",
+          episodes: [
+            {
+              title: "جلسه اول - تعاریف و اصطلاحات ایمنی",
+              url: "uploads/42/2023/May/29/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%201.mp4"
+            },
+            {
+              title: "جلسه دوم - اهمیت حذف و یا کاهش ریسک خطرات",
+              url: "uploads/42/2023/May/29/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%202.mp4"
+            },
+            {
+              title: "جلسه سوم - مثلث حوادث",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%203.mp4"
+            },
+            {
+              title: "جلسه چهارم - قوانین مربوط به حوادث ناشی از کار",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%204.mp4"
+            },
+            {
+              title: "جلسه پنجم - تجهیزات حفاظت فردی",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%205.mp4"
+            }
+          ]
+        },
+        {
+          title: "فصل دوم: طبقه‌بندی خطرات شیمیایی و مکانیکی",
+          episodes: [
+            {
+              title: "جلسه ششم - طبقه‌بندی خطرات و خطرات شیمیایی",
+              note: "محتوای تکمیلی (خارج از آزمون)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%206.mp4"
+            },
+            {
+              title: "جلسه هفتم - خطرات مکانیکی (بخش اول)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%207.mp4"
+            },
+            {
+              title: "جلسه هشتم - خطرات مکانیکی (بخش دوم)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%208.mp4"
+            },
+            {
+              title: "جلسه نهم - خطرات مکانیکی (بخش سوم)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%209.mp4"
+            },
+            {
+              title: "جلسه دهم - خطرات مکانیکی (بخش چهارم)",
+              note: "محتوای تکمیلی (خارج از آزمون)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%2010.mp4"
+            },
+            {
+              title: "جلسه یازدهم - خطرات مکانیکی (بخش پنجم)",
+              note: "محتوای تکمیلی (خارج از آزمون)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%2011.mp4"
+            }
+          ]
+        },
+        {
+          title: "فصل سوم: ماشین‌آلات صنعتی و کار در ارتفاع",
+          episodes: [
+            {
+              title: "جلسه دوازدهم - نکات ایمنی مواجهه نیروی انسانی با ماشین‌آلات (بخش اول)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%2012.mp4"
+            },
+            {
+              title: "جلسه سیزدهم - نکات ایمنی مواجهه نیروی انسانی با ماشین‌آلات (بخش دوم)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%2013.mp4"
+            },
+            {
+              title: "جلسه چهاردهم - ایمنی کار در ارتفاع (بخش اول)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%2014.mp4"
+            },
+            {
+              title: "جلسه پانزدهم - ایمنی کار در ارتفاع (بخش دوم)",
+              url: "uploads/42/2023/May/30/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%DB%8C%D9%85%D9%86%DB%8C%20%D9%BE%DB%8C%D9%85%D8%A7%D9%86%DA%A9%D8%A7%D8%B1%D8%A7%D9%86%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C%20%D9%82%D8%B3%D9%85%D8%AA%2015.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "silver-1",
+      title: "تجربه نقره‌ای — گام اول: مستندسازی و تحلیل علل ریشه‌ای",
+      category: "تجربه نقره‌ای و مدیریت دانش",
+      instructor: "واحد مدیریت دانش و توسعه شایستگی",
+      level: "تخصصی سازمانی",
+      cover: cUrl("offline-silver-1.jpg"),
+      summary:
+        "آشنایی با فرآیند ثبت تجربیات ارزشمند کارکنان، تحلیل علل ریشه‌ای (RCA) و تدوین درس‌آموخته‌های صنعتی به همراه فرم‌های اجرایی.",
+      resources: [
+        {
+          title: "دستورالعمل اجرایی اصلاحی (Word)",
+          url: "uploads/42/2026/Jan/21/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D8%A7%D8%AC%D8%B1%D8%A7%DB%8C%DB%8C%20%D8%A7%D8%B5%D9%84%D8%A7%D8%AD%DB%8C.docx"
+        },
+        {
+          title: "فرم تحلیل علل ریشه‌ای (Word)",
+          url: "uploads/42/2026/Jan/21/%D9%81%D8%B1%D9%85%20%D8%AA%D8%AD%D9%84%DB%8C%D9%84%20%D8%B9%D9%84%D9%84%20%D8%B1%DB%8C%D8%B4%D9%87%20%D8%A7%DB%8C.docx"
+        },
+        {
+          title: "فرم ثبت تجربه نقره‌ای (Word)",
+          url: "uploads/42/2026/Jan/21/%D9%81%D8%B1%D9%85%20%D8%AB%D8%A8%D8%AA%20%D8%AA%D8%AC%D8%B1%D8%A8%D9%87%20%D9%86%D9%82%D8%B1%D9%87%20%D8%A7%DB%8C.docx"
+        },
+        {
+          title: "فرم درس‌آموخته‌ها (Word)",
+          url: "uploads/42/2026/Jan/21/%D9%81%D8%B1%D9%85%20%D8%AF%D8%B1%D8%B3%20%D8%A2%D9%85%D9%88%D8%AE%D8%AA%D9%87%20%D9%87%D8%A7.docx"
+        }
+      ],
+      chapters: [
+        {
+          title: "فصل اول: معرفی برنامه تجربه نقره‌ای و جلسات پایه",
+          episodes: [
+            {
+              title: "ویدیوی معرفی و تیزر رویداد تجربه نقره‌ای",
+              url: "uploads/42/2026/Jan/25/VID-20251230-WA0006.mp4"
+            },
+            {
+              title: "دوره اول — جلسه ۱: چارچوب کلی و اهداف مستندسازی",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%D9%88%D9%84-1.mp4"
+            },
+            {
+              title: "دوره اول — جلسه ۲: شناسایی تجارب کلیدی واحدهای عملیاتی",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%D9%88%D9%84-2.mp4"
+            }
+          ]
+        },
+        {
+          title: "فصل دوم: تکمیل فرم‌ها و تحلیل علل ریشه‌ای",
+          episodes: [
+            {
+              title: "دوره اول — جلسه ۳: روش تحلیل علل ریشه‌ای (RCA)",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%D9%88%D9%84-3.mp4"
+            },
+            {
+              title: "دوره اول — جلسه ۴: نحوه نگارش فرم درس‌آموخته‌ها",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%D9%88%D9%84-4.mp4"
+            },
+            {
+              title: "دوره اول — جلسه ۵: جمع‌بندی و ارزیابی مستندات",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%A7%D9%88%D9%84-5.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "silver-2",
+      title: "تجربه نقره‌ای — گام دوم: کارگاه انتقال دانش و حل مسئله صنعتی",
+      category: "تجربه نقره‌ای و مدیریت دانش",
+      instructor: "کارگروه انتقال تجربه مجتمع مس سرچشمه",
+      level: "تکمیلی و کارگاهی",
+      cover: cUrl("offline-silver-2.jpg"),
+      summary:
+        "ادامه مجموعه آموزشی تجربه نقره‌ای در ۸ جلسه ویدیویی جهت انتقال تجارب میدانی متخصصان پیشکسوت، حل مسئله و بهینه‌سازی فرآیندها.",
+      resources: [],
+      chapters: [
+        {
+          title: "فصل اول: مدل‌سازی و انتقال تجارب میدانی (جلسات ۱ تا ۴)",
+          episodes: [
+            {
+              title: "دوره دوم — جلسه ۱: انتقال دانش ضمنی در محیط‌های صنعتی",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-1.mp4"
+            },
+            {
+              title: "دوره دوم — جلسه ۲: مستندسازی پروژه‌های بهبود مستمر",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-2.mp4"
+            },
+            {
+              title: "دوره دوم — جلسه ۳: استانداردسازی دانش فنی تجهیزات",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-3.mp4"
+            },
+            {
+              title: "دوره دوم — جلسه ۴: الگوهای موفق کاهش توقفات خط",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-4.mp4"
+            }
+          ]
+        },
+        {
+          title: "فصل دوم: کاربست و تحلیل موارد واقعی (جلسات ۵ تا ۸)",
+          episodes: [
+            {
+              title: "دوره دوم — جلسه ۵: بررسی موردی تجربیات برتر",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-5.mp4"
+            },
+            {
+              title: "دوره دوم — جلسه ۶: کارگاه تعاملی ثبت تجربه و داوری",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-6-1.mp4"
+            },
+            {
+              title: "دوره دوم — جلسه ۷: تسهیم دانش میان تیم‌های عملیاتی",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-7.mp4"
+            },
+            {
+              title: "دوره دوم — جلسه ۸: جمع‌بندی و مسیر نگهداشت دانش سازمانی",
+              url: "uploads/42/2026/Feb/07/%D8%AF%D9%88%D8%B1%D9%87%20%D8%AF%D9%88%D9%85-8.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "sarcheshmeh-intro",
+      title: "آشنایی با مجتمع مس سرچشمه و پویانمایی‌های آموزشی",
+      category: "آشنایی و پویانمایی",
+      instructor: "امور آموزش و توسعه شایستگی",
+      level: "عمومی و آشنایی",
+      cover: cUrl("course-15-problem-solving.jpg"),
+      summary:
+        "ویدیوهای معرفی ظرفیت‌های آموزشی مجتمع مس سرچشمه رفسنجان و محتوای چندرسانه‌ای پویانمایی جهت آشنایی فراگیران و همکاران جدید.",
+      resources: [],
+      chapters: [
+        {
+          title: "فصل اول: معرفی و محتوای چندرسانه‌ای",
+          episodes: [
+            {
+              title: "تیزر معرفی مجتمع مس سرچشمه رفسنجان",
+              url: "uploads/42/2025/Feb/02/%D8%AA%DB%8C%D8%B2%D8%B1%20%D9%85%D8%B3%20%DA%A9%D9%85%20%D8%AD%D8%AC%D9%85%201_9.mp4"
+            },
+            {
+              title: "پویانمایی آموزشی و نکات کاربردی",
+              url: "uploads/42/2025/Nov/08/WhatsApp%20Video%202025-11-08%20at%202.27.17%20PM.mp4"
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  var state = {
+    category: "all",
+    query: "",
+    courseId: null,
+    epIndex: 0,
+    lessonQuery: ""
+  };
+
+  function toFa(n) {
+    return String(n).replace(/[0-9]/g, function (d) {
+      return "۰۱۲۳۴۵۶۷۸۹"[Number(d)];
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function flattenEpisodes(course) {
+    var list = [];
+    (course.chapters || []).forEach(function (ch, cIdx) {
+      (ch.episodes || []).forEach(function (ep, eIdx) {
+        list.push({
+          chapterIdx: cIdx,
+          chapterTitle: ch.title,
+          episodeIdx: eIdx,
+          globalIdx: list.length,
+          title: ep.title,
+          note: ep.note || "",
+          url: ep.url
+        });
+      });
+    });
+    return list;
+  }
+
+  function getTotals() {
+    var totalEps = COURSES.reduce(function (sum, c) {
+      return sum + flattenEpisodes(c).length;
+    }, 0);
+    return { courses: COURSES.length, episodes: totalEps };
+  }
+
+  function getCategories() {
+    var seen = {};
+    var cats = ["all"];
+    COURSES.forEach(function (c) {
+      if (c.category && !seen[c.category]) {
+        seen[c.category] = true;
+        cats.push(c.category);
+      }
+    });
+    return cats;
+  }
+
+  function readHashCourse() {
+    var h = decodeURIComponent(location.hash || "").replace(/^#/, "");
+    if (!h) return;
+    var match = h.match(/course=([^&]+)/);
+    if (!match) return;
+    var found = COURSES.find(function (c) {
+      return c.id === match[1];
+    });
+    if (found) {
+      state.courseId = found.id;
+      var epM = h.match(/ep=(\d+)/);
+      var eps = flattenEpisodes(found);
+      var idx = epM ? Number(epM[1]) : 0;
+      state.epIndex = idx >= 0 && idx < eps.length ? idx : 0;
+    }
+  }
+
+  function writeHash() {
+    if (!state.courseId) {
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      return;
+    }
+    history.replaceState(
+      null,
+      "",
+      location.pathname + location.search + "#course=" + encodeURIComponent(state.courseId) + "&ep=" + state.epIndex
+    );
+  }
+
+  function scrollTopSmooth() {
+    var rect = root.getBoundingClientRect();
+    var targetY = Math.max(0, window.scrollY + rect.top - 96);
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  }
+
+  function hydrateMedia() {
+    root.querySelectorAll("[data-cu-u]").forEach(function (el) {
+      var u = el.getAttribute("data-cu-u");
+      if (u) el.setAttribute("src", u);
+    });
+    var v = document.getElementById("cuOffVideo");
+    if (v && typeof v.load === "function") v.load();
+  }
+
+  function renderCatalog() {
+    var totals = getTotals();
+    var cats = getCategories();
+    var q = state.query.trim().toLowerCase();
+
+    var filtered = COURSES.filter(function (c) {
+      var catOk = state.category === "all" || c.category === state.category;
+      if (!catOk) return false;
+      if (!q) return true;
+      var hay = (c.title + " " + c.category + " " + c.instructor + " " + c.summary).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var chipsHtml = cats
+      .map(function (cat) {
+        var label = cat === "all" ? "همه دوره‌ها" : cat;
+        var active = state.category === cat ? " is-active" : "";
+        return (
+          '<button type="button" class="cu-off-chip' +
+          active +
+          '" data-cat="' +
+          esc(cat) +
+          '">' +
+          esc(label) +
+          "</button>"
+        );
+      })
+      .join("");
+
+    var cardsHtml = filtered.length
+      ? filtered
+          .map(function (c) {
+            var eps = flattenEpisodes(c);
+            var chapCount = (c.chapters || []).length;
+            var resBadge =
+              c.resources && c.resources.length
+                ? '<span class="cu-off-meta-chip is-copper">همراه با ' + toFa(c.resources.length) + " فایل ضمیمه</span>"
+                : "";
+            return (
+              '<button type="button" class="cu-off-card" data-open-course="' +
+              esc(c.id) +
+              '">' +
+              '<div class="cu-off-thumb">' +
+              '<img data-cu-u="' +
+              esc(fixUrl(c.cover)) +
+              '" alt="' +
+              esc(c.title) +
+              '" />' +
+              '<span class="cu-off-thumb-cat">' +
+              esc(c.category) +
+              "</span>" +
+              '<span class="cu-off-thumb-count">' +
+              toFa(eps.length) +
+              " ویدیو • " +
+              toFa(chapCount) +
+              " سرفصل</span>" +
+              '<span class="cu-off-play-orb" aria-hidden="true"></span>' +
+              "</div>" +
+              '<div class="cu-off-body">' +
+              '<h3 class="cu-off-card-title">' +
+              esc(c.title) +
+              "</h3>" +
+              '<p class="cu-off-card-desc">' +
+              esc(c.summary) +
+              "</p>" +
+              '<div class="cu-off-meta-pills">' +
+              '<span class="cu-off-meta-chip">' +
+              esc(c.instructor) +
+              "</span>" +
+              '<span class="cu-off-meta-chip">' +
+              esc(c.level) +
+              "</span>" +
+              resBadge +
+              "</div>" +
+              '<div class="cu-off-card-foot">' +
+              "<span>مشاهده جلسات دوره</span>" +
+              "<span>ورود ←</span>" +
+              "</div>" +
+              "</div>" +
+              "</button>"
+            );
+          })
+          .join("")
+      : '<div class="cu-cal-empty">دوره‌ای با این عبارت پیدا نشد؛ فیلتر یا عبارت جستجو را تغییر دهید.</div>';
+
+    root.innerHTML =
+      '<div class="cu-off-hero">' +
+      '<div class="cu-off-hero-top">' +
+      "<div>" +
+      '<span class="cu-off-kicker">آموزش غیرحضوری و خودآموز ویدیویی</span>' +
+      '<h2 class="cu-off-title">دوره‌های آموزش آفلاین مجتمع مس سرچشمه</h2>' +
+      '<p class="cu-off-sub">مجموعه دوره‌های ضبط‌شده، سرفصل‌های طبقه‌بندی‌شده و فایل‌های آموزشی کاربردی جهت مشاهده آنلاین یا دانلود مستقیم در هر زمان.</p>' +
+      "</div>" +
+      '<div class="cu-off-stats">' +
+      '<span class="cu-off-stat-pill"><strong>' +
+      toFa(totals.courses) +
+      "</strong> دوره فعال</span>" +
+      '<span class="cu-off-stat-pill"><strong>' +
+      toFa(totals.episodes) +
+      "</strong> جلسه ویدیویی</span>" +
+      '<span class="cu-off-stat-pill">پخش مستقیم HD</span>' +
+      "</div>" +
+      "</div>" +
+      '<div class="cu-off-toolbar">' +
+      '<div class="cu-off-chips" id="cuOffCatChips">' +
+      chipsHtml +
+      "</div>" +
+      '<div class="cu-off-search-box">' +
+      '<input id="cuOffCourseSearch" type="search" value="' +
+      esc(state.query) +
+      '" placeholder="جستجوی نام دوره یا مدرس..." aria-label="جستجوی دوره آفلاین" />' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="cu-off-grid" id="cuOffCardsGrid">' +
+      cardsHtml +
+      "</div>";
+
+    hydrateMedia();
+
+    root.querySelectorAll("[data-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.category = btn.getAttribute("data-cat") || "all";
+        renderCatalog();
+      });
+    });
+
+    var searchInput = document.getElementById("cuOffCourseSearch");
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value || "";
+        var pos = searchInput.selectionStart || state.query.length;
+        renderCatalog();
+        var nextInput = document.getElementById("cuOffCourseSearch");
+        if (nextInput) {
+          nextInput.focus();
+          try {
+            nextInput.setSelectionRange(pos, pos);
+          } catch (e) {}
+        }
+      });
+    }
+
+    root.querySelectorAll("[data-open-course]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        state.courseId = card.getAttribute("data-open-course");
+        state.epIndex = 0;
+        state.lessonQuery = "";
+        writeHash();
+        render();
+        scrollTopSmooth();
+      });
+    });
+  }
+
+  function renderDetail(course, autoplay) {
+    var episodes = flattenEpisodes(course);
+    if (!episodes.length) {
+      state.courseId = null;
+      renderCatalog();
+      return;
+    }
+    if (state.epIndex < 0 || state.epIndex >= episodes.length) state.epIndex = 0;
+    var current = episodes[state.epIndex];
+    var lq = state.lessonQuery.trim().toLowerCase();
+
+    var chaptersHtml = course.chapters
+      .map(function (ch, cIdx) {
+        var matchingEps = episodes.filter(function (ep) {
+          return (
+            ep.chapterIdx === cIdx &&
+            (!lq || ep.title.toLowerCase().indexOf(lq) !== -1 || ch.title.toLowerCase().indexOf(lq) !== -1)
+          );
+        });
+        if (!matchingEps.length) return "";
+        var isCurrentChapter = current.chapterIdx === cIdx || !!lq || cIdx === 0;
+        var epsHtml = matchingEps
+          .map(function (ep) {
+            var activeCls = ep.globalIdx === state.epIndex ? " is-active" : "";
+            var tagHtml = ep.note
+              ? '<span class="cu-off-lesson-tag">' + esc(ep.note) + "</span>"
+              : "";
+            return (
+              '<button type="button" class="cu-off-lesson' +
+              activeCls +
+              '" data-ep-idx="' +
+              ep.globalIdx +
+              '">' +
+              '<span class="cu-off-lesson-num">' +
+              toFa(ep.globalIdx + 1) +
+              "</span>" +
+              '<span class="cu-off-lesson-txt">' +
+              '<span class="cu-off-lesson-title">' +
+              esc(ep.title) +
+              "</span>" +
+              tagHtml +
+              "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+        return (
+          '<details class="cu-off-chapter"' +
+          (isCurrentChapter ? " open" : "") +
+          ">" +
+          "<summary>" +
+          "<span>" +
+          esc(ch.title) +
+          "</span>" +
+          '<span class="cu-off-chap-count">' +
+          toFa(matchingEps.length) +
+          " جلسه</span>" +
+          "</summary>" +
+          '<div class="cu-off-lessons">' +
+          epsHtml +
+          "</div>" +
+          "</details>"
+        );
+      })
+      .join("");
+
+    if (!chaptersHtml) {
+      chaptersHtml = '<div class="cu-cal-empty">جلسه‌ای با این عنوان یافت نشد.</div>';
+    }
+
+    var resourcesHtml =
+      course.resources && course.resources.length
+        ? '<div class="cu-off-info-card">' +
+          "<h3>فایل‌ها و مستندات قابل دانلود دوره</h3>" +
+          '<div class="cu-off-files-list">' +
+          course.resources
+            .map(function (r) {
+              return (
+                '<a class="cu-off-file-link" href="' +
+                esc(fixUrl(r.url)) +
+                '" target="_blank" rel="noopener">' +
+                "<span>" +
+                esc(r.title) +
+                "</span>" +
+                "<span>دریافت فایل</span>" +
+                "</a>"
+              );
+            })
+            .join("") +
+          "</div>" +
+          "</div>"
+        : "";
+
+    var otherCoursesHtml = COURSES.filter(function (c) {
+      return c.id !== course.id;
+    })
+      .map(function (c) {
+        return (
+          '<button type="button" class="cu-off-chip" data-switch-course="' +
+          esc(c.id) +
+          '">' +
+          esc(c.title) +
+          "</button>"
+        );
+      })
+      .join("");
+
+    var notePill = current.note
+      ? '<span class="cu-off-now-note">' + esc(current.note) + "</span>"
+      : "";
+
+    var currentUrl = fixUrl(current.url);
+    root.innerHTML =
+      '<div class="cu-off-detail">' +
+      '<div class="cu-off-topbar">' +
+      '<button type="button" class="cu-off-back-btn" id="cuOffBackBtn">بازگشت به فهرست دوره‌ها</button>' +
+      '<span class="cu-off-progress-chip">جلسه ' +
+      toFa(state.epIndex + 1) +
+      " از " +
+      toFa(episodes.length) +
+      "</span>" +
+      "</div>" +
+      '<div class="cu-off-course-banner">' +
+      '<div style="flex:1 1 320px;">' +
+      '<span class="cu-off-kicker">' +
+      esc(course.category) +
+      "</span>" +
+      '<h2 class="cu-off-banner-title">' +
+      esc(course.title) +
+      "</h2>" +
+      '<p class="cu-off-sub">' +
+      esc(course.summary) +
+      "</p>" +
+      "</div>" +
+      '<div class="cu-off-banner-badges">' +
+      '<div class="cu-off-mini-stat"><span>تعداد ویدیوها</span><strong>' +
+      toFa(episodes.length) +
+      " جلسه</strong></div>" +
+      '<div class="cu-off-mini-stat"><span>سرفصل‌ها</span><strong>' +
+      toFa(course.chapters.length) +
+      " فصل</strong></div>" +
+      '<div class="cu-off-mini-stat"><span>مدرس / ارائه‌دهنده</span><strong>' +
+      esc(course.instructor) +
+      "</strong></div>" +
+      '<div class="cu-off-mini-stat"><span>سطح دوره</span><strong>' +
+      esc(course.level) +
+      "</strong></div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="cu-off-classroom">' +
+      '<div class="cu-off-main-col">' +
+      '<div class="cu-off-stage-card">' +
+      '<div class="cu-off-video-frame">' +
+      '<video id="cuOffVideo" controls playsinline preload="metadata" poster="' +
+      esc(fixUrl(course.cover)) +
+      '" data-cu-u="' +
+      esc(currentUrl) +
+      '">' +
+      '<source data-cu-u="' +
+      esc(currentUrl) +
+      '" type="video/mp4" />' +
+      "مرورگر شما از پخش مستقیم ویدیو پشتیبانی نمی‌کند." +
+      "</video>" +
+      "</div>" +
+      '<div class="cu-off-now-bar">' +
+      '<div class="cu-off-now-info">' +
+      '<span class="cu-off-now-chapter">' +
+      esc(current.chapterTitle) +
+      "</span>" +
+      '<h3 class="cu-off-now-title">' +
+      esc(current.title) +
+      "</h3>" +
+      notePill +
+      "</div>" +
+      '<div class="cu-off-player-actions">' +
+      '<button type="button" class="cu-off-nav-btn" id="cuOffPrevBtn"' +
+      (state.epIndex === 0 ? " disabled" : "") +
+      ">جلسه قبلی</button>" +
+      '<button type="button" class="cu-off-nav-btn" id="cuOffNextBtn"' +
+      (state.epIndex >= episodes.length - 1 ? " disabled" : "") +
+      ">جلسه بعدی</button>" +
+      '<a class="cu-off-dl-btn" href="' +
+      esc(currentUrl) +
+      '" target="_blank" rel="noopener" download>دانلود ویدیو</a>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="cu-off-info-card">' +
+      "<h3>درباره دوره و نحوه مطالعه آفلاین</h3>" +
+      "<p>" +
+      esc(course.summary) +
+      " تمامی جلسات به ترتیب استاندارد آموزشی در ستون سرفصل‌ها قرار گرفته‌اند تا امکان مشاهده پیوسته در مرورگر یا دانلود مستقیم برای مطالعه آفلاین فراهم باشد.</p>" +
+      "</div>" +
+      resourcesHtml +
+      '<div class="cu-off-info-card">' +
+      "<h3>سایر دوره‌های آموزش آفلاین</h3>" +
+      '<div class="cu-off-chips">' +
+      otherCoursesHtml +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<aside class="cu-off-side-col">' +
+      '<div class="cu-off-syllabus-card">' +
+      '<div class="cu-off-syl-head">' +
+      "<h3>سرفصل‌ها و جلسات</h3>" +
+      '<span class="cu-off-syl-badge">' +
+      toFa(episodes.length) +
+      " ویدیو</span>" +
+      "</div>" +
+      '<input id="cuOffLessonFilter" class="cu-off-lesson-filter" type="search" value="' +
+      esc(state.lessonQuery) +
+      '" placeholder="جستجو در عنوان جلسات..." aria-label="جستجو در جلسات" />' +
+      '<div class="cu-off-chapters" id="cuOffChapters">' +
+      chaptersHtml +
+      "</div>" +
+      "</div>" +
+      "</aside>" +
+      "</div>" +
+      "</div>";
+
+    hydrateMedia();
+
+    var vid = document.getElementById("cuOffVideo");
+    if (vid && autoplay) {
+      var playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    }
+
+    var backBtn = document.getElementById("cuOffBackBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        state.courseId = null;
+        state.lessonQuery = "";
+        writeHash();
+        render();
+        scrollTopSmooth();
+      });
+    }
+
+    var prevBtn = document.getElementById("cuOffPrevBtn");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (state.epIndex > 0) {
+          state.epIndex -= 1;
+          writeHash();
+          renderDetail(course, true);
+        }
+      });
+    }
+
+    var nextBtn = document.getElementById("cuOffNextBtn");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (state.epIndex < episodes.length - 1) {
+          state.epIndex += 1;
+          writeHash();
+          renderDetail(course, true);
+        }
+      });
+    }
+
+    root.querySelectorAll("[data-ep-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-ep-idx"));
+        if (!isNaN(idx)) {
+          state.epIndex = idx;
+          writeHash();
+          renderDetail(course, true);
+          if (window.innerWidth < 992) scrollTopSmooth();
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-switch-course]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.courseId = btn.getAttribute("data-switch-course");
+        state.epIndex = 0;
+        state.lessonQuery = "";
+        writeHash();
+        render();
+        scrollTopSmooth();
+      });
+    });
+
+    var lf = document.getElementById("cuOffLessonFilter");
+    if (lf) {
+      lf.addEventListener("input", function () {
+        state.lessonQuery = lf.value || "";
+        var pos = lf.selectionStart || state.lessonQuery.length;
+        renderDetail(course, false);
+        var nextLf = document.getElementById("cuOffLessonFilter");
+        if (nextLf) {
+          nextLf.focus();
+          try {
+            nextLf.setSelectionRange(pos, pos);
+          } catch (e) {}
+        }
+      });
+    }
+  }
+
+  function render() {
+    var course = state.courseId
+      ? COURSES.find(function (c) {
+          return c.id === state.courseId;
+        })
+      : null;
+    if (course) {
+      renderDetail(course, false);
+    } else {
+      renderCatalog();
+    }
+  }
+
+  readHashCourse();
+  window.addEventListener("hashchange", function () {
+    readHashCourse();
+    render();
+  });
+  render();
+})();
+</script>

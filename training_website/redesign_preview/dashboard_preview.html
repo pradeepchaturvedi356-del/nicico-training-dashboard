@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد کاربری | امور آموزش مجتمع مس سرچشمه</title>
+  <link rel="stylesheet" href="copper_home.css" />
+</head>
+<body class="cu-body">
+  <div class="cu-hero-wrap">
+    <header class="cu-inner-sky">
+      <nav class="cu-nav">
+  <a href="https://training.nicico.ir/" class="cu-brand">
+    <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی امور آموزش" />
+    <div class="cu-brand-text">
+      <div class="cu-brand-title">مجتمع مس سرچشمه رفسنجان</div>
+      <div class="cu-brand-sub">امور آموزش و توسعه شایستگی</div>
+    </div>
+  </a>
+
+  <ul class="cu-nav-pill">
+    <li><a href="https://training.nicico.ir/" class="cu-nav-link" data-nav="home">صفحه اصلی</a></li>
+    <li>
+      <button type="button" class="cu-nav-link" data-nav="courses">دوره‌ها ▾</button>
+      <ul class="cu-dropdown-menu">
+        <li><a href="/تقویم-آموزشی">تقویم آموزشی</a></li>
+        <li><a href="/دوره-های-آموزشی">همه دوره‌ها</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=کامپیوتر،مجازی،زبان">کامپیوتر، مجازی و زبان</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=برق%20و%20ابزار%20دقیق">برق و ابزار دقیق</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=معدن%20و%20کانه%20آرایی">معدن و کانه‌آرایی</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=شیمی%20و%20متالوژی">شیمی و متالورژی</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=صنایع،مالی%20و%20اداری">صنایع، مالی و اداری</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=ایمنی%20و%20بهداشت">ایمنی و بهداشت</a></li>
+        <li><a href="/دوره-های-آموزشی?category_id=مکانیک%20و%20هیدرولیک">مکانیک و هیدرولیک</a></li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="cu-nav-link" data-nav="services">خدمات آموزش ▾</button>
+      <ul class="cu-dropdown-menu">
+        <li><a href="/bazneshasteha">طرح انتقال تجربیات بازنشستگان</a></li>
+        <li><a href="/maharat">ثبت نام طرح هرخانه یک ماهر</a></li>
+        <li><a href="/ketabkhani">آزمون کتابخوانی</a></li>
+        <li><a href="/konkour">دوره‌های کنکور ویژه فرزندان</a></li>
+        <li><a href="/درخواست-دوره-های-فنی-حرفه-ای">درخواست دوره‌های فنی حرفه‌ای</a></li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="cu-nav-link" data-nav="exam">ارزشیابی و آزمون ▾</button>
+      <ul class="cu-dropdown-menu">
+        <li><a href="/azmoon">منابع آزمون</a></li>
+        <li><a href="/nazarsanji">نظرسنجی دوره‌های خانواده</a></li>
+      </ul>
+    </li>
+    <li><a href="/tech" class="cu-nav-link" data-nav="tech">فناوری آموزشی</a></li>
+    <li><a href="/آموزش-آفلاین" class="cu-nav-link" data-nav="offline">آموزش آفلاین</a></li>
+    <li><a href="/درباره-ی-ما" class="cu-nav-link" data-nav="about">درباره ما</a></li>
+  </ul>
+
+  <div class="cu-nav-actions">
+    <div id="cuNavAuthSlot">[esprit:loginstatus]</div>
+    <button type="button" class="cu-mobile-toggle" aria-label="منو" onclick="document.getElementById('cuMobileDrawer').classList.toggle('is-open')">
+      ☰
+    </button>
+  </div>
+</nav>
+
+<div id="cuMobileDrawer" class="cu-mobile-drawer">
+  <a href="https://training.nicico.ir/">صفحه اصلی</a>
+  <a href="/تقویم-آموزشی">تقویم آموزشی</a>
+  <a href="/دوره-های-آموزشی">همه دوره‌های آموزشی</a>
+  <a href="/محیط-آموزش">دوره‌های حضوری و خدمات</a>
+  <a href="/azmoon">ارزشیابی و آزمون</a>
+  <a href="/tech">فناوری آموزشی</a>
+  <a href="/آموزش-آفلاین">آموزش آفلاین</a>
+  <a href="/درباره-ی-ما">درباره ما</a>
+  <div id="cuMobileAuthSlot" style="margin-top: 10px;">
+    <a href="/login" class="cu-cta-dark" data-cu-auth-open="login" style="display:flex; justify-content:center;">ورود / ثبت‌نام ←</a>
+  </div>
+</div>
+
+<!-- Square Split-Card Auth Modal (#cuAuthModal) - Direct Same-Origin Auth -->
+<div id="cuAuthModal" class="cu-auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="cuAuthModalTitle" hidden>
+  <div class="cu-auth-modal">
+    <!-- Half 1: Site Visual & Educational Quote -->
+    <div class="cu-auth-visual">
+      <div class="cu-auth-vis-top">
+        <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی آموزش" class="cu-auth-vis-logo" />
+        <div class="cu-auth-vis-brand">
+          مجتمع مس سرچشمه رفسنجان
+          <span>امور آموزش و توسعه شایستگی</span>
+        </div>
+      </div>
+
+      <div class="cu-auth-vis-quote">
+        <div class="cu-auth-vis-kicker">● مسیر رشد و مهارت‌آموزی صنعتی</div>
+        <h3 class="cu-auth-vis-title">یادگیری مستمر، موتور محرک صنعت است</h3>
+        <p class="cu-auth-vis-desc">
+          با ورود به حساب کاربری خود، به تقویم دوره‌ها، محتوای آفلاین ویدیویی، فرم‌های ثبت‌نام و داشبورد اختصاصی فراگیران دسترسی یکجا خواهید داشت.
+        </p>
+      </div>
+    </div>
+
+    <!-- Half 2: Clean 2-Tab Login / Signup Forms -->
+    <div class="cu-auth-form-side">
+      <div class="cu-auth-head">
+        <div>
+          <div id="cuAuthModalTitle" class="cu-auth-brand-title">حساب کاربری فراگیران</div>
+          <div class="cu-auth-brand-sub">ورود یا ایجاد حساب جدید در پورتال</div>
+        </div>
+        <button type="button" class="cu-auth-close" id="cuAuthCloseBtn" aria-label="بستن">×</button>
+      </div>
+
+      <div class="cu-auth-tabs" role="tablist">
+        <button type="button" class="cu-auth-tab is-active" data-cu-auth-tab="login">ورود</button>
+        <button type="button" class="cu-auth-tab" data-cu-auth-tab="signup">ثبت‌نام</button>
+      </div>
+
+      <div id="cuAuthAlert" class="cu-auth-alert" role="alert"></div>
+
+      <!-- Already signed in notice inside modal -->
+      <div id="cuAuthAlreadyBox" class="cu-auth-panel" style="padding:12px 0; text-align:center;">
+        <p style="font-size:13px; font-weight:700; color:var(--cu-ink); margin:0 0 16px;">شما هم‌اکنون وارد حساب کاربری خود شده‌اید.</p>
+        <a href="/داشبورد-کاربری" class="cu-auth-submit" style="display:flex; align-items:center; justify-content:center; text-decoration:none; margin-bottom:10px;">ورود به داشبورد کاربری ←</a>
+        <button type="button" id="cuAuthQuickLogout" class="cu-auth-secondary-btn">خروج از حساب فعلی</button>
+      </div>
+
+      <!-- Tab 1: Login -->
+      <form id="cuAuthLoginForm" class="cu-auth-panel is-active" novalidate>
+        <div class="cu-auth-field">
+          <label class="cu-auth-label" for="cuLoginUser">نام کاربری</label>
+          <input id="cuLoginUser" name="username" type="text" class="cu-auth-input" dir="ltr" autocomplete="username" placeholder="نام کاربری" required />
+        </div>
+        <div class="cu-auth-field">
+          <label class="cu-auth-label" for="cuLoginPass">کلمه عبور</label>
+          <div class="cu-auth-pass-wrap">
+            <input id="cuLoginPass" name="password" type="password" class="cu-auth-input" dir="ltr" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="cu-auth-eye" data-cu-toggle-pass="cuLoginPass" aria-label="نمایش رمز">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="cu-auth-sec-row">
+          <img id="cuSecImgLogin" class="cu-auth-sec-img" alt="کد امنیتی" />
+          <button type="button" class="cu-auth-sec-refresh" data-cu-refresh-sec="login" title="تغییر کد امنیتی">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <input id="cuLoginSec" name="g-recaptcha-response" type="text" class="cu-auth-input" dir="ltr" autocomplete="off" placeholder="کد امنیتی تصویر" required />
+        </div>
+        <button type="submit" class="cu-auth-submit">ورود به حساب کاربری ←</button>
+        <div class="cu-auth-sub-row">
+          <button type="button" class="cu-auth-sub-link" data-cu-auth-tab="recovery">رمز عبور خود را فراموش کرده‌اید؟</button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Signup -->
+      <form id="cuAuthSignupForm" class="cu-auth-panel" novalidate>
+        <div class="cu-auth-grid-2">
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignFirst">نام *</label>
+            <input id="cuSignFirst" name="firstname" type="text" class="cu-auth-input" placeholder="مثال: علی" required />
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignLast">نام خانوادگی *</label>
+            <input id="cuSignLast" name="lastname" type="text" class="cu-auth-input" placeholder="مثال: محمدی" required />
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignPhone">شماره همراه *</label>
+            <input id="cuSignPhone" name="tellphon" type="tel" class="cu-auth-input" dir="ltr" placeholder="0913..." required />
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignNational">کد ملی</label>
+            <input id="cuSignNational" name="national_code" type="text" class="cu-auth-input" dir="ltr" maxlength="10" placeholder="۱۰ رقمی" />
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignEmail">پست الکترونیک</label>
+            <input id="cuSignEmail" name="email" type="email" class="cu-auth-input" dir="ltr" placeholder="name@example.com" />
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignGender">جنسیت</label>
+            <select id="cuSignGender" name="gender" class="cu-auth-select">
+              <option value="1">مرد</option>
+              <option value="0">زن</option>
+            </select>
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignUser">نام کاربری *</label>
+            <input id="cuSignUser" name="username" type="text" class="cu-auth-input" dir="ltr" autocomplete="off" placeholder="نام کاربری انگلیسی" required />
+          </div>
+          <div class="cu-auth-field">
+            <label class="cu-auth-label" for="cuSignPass">کلمه عبور *</label>
+            <div class="cu-auth-pass-wrap">
+              <input id="cuSignPass" name="password" type="password" class="cu-auth-input" dir="ltr" maxlength="25" autocomplete="new-password" placeholder="حداقل ۶ کاراکتر" required />
+              <button type="button" class="cu-auth-eye" data-cu-toggle-pass="cuSignPass" aria-label="نمایش رمز">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="cu-auth-field" style="margin-top:9px; margin-bottom:2px;">
+          <label class="cu-auth-label" for="cuSignRePass">تکرار کلمه عبور *</label>
+          <input id="cuSignRePass" name="repassword" type="password" class="cu-auth-input" dir="ltr" maxlength="25" autocomplete="new-password" placeholder="تکرار کلمه عبور" required />
+        </div>
+        <div class="cu-auth-sec-row">
+          <img id="cuSecImgSignup" class="cu-auth-sec-img" alt="کد امنیتی" />
+          <button type="button" class="cu-auth-sec-refresh" data-cu-refresh-sec="signup" title="تغییر کد امنیتی">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <input id="cuSignSec" name="g-recaptcha-response" type="text" class="cu-auth-input" dir="ltr" autocomplete="off" placeholder="کد امنیتی تصویر" required />
+        </div>
+        <button type="submit" class="cu-auth-submit">ثبت‌نام و ساخت حساب کاربری</button>
+      </form>
+
+      <!-- Recovery sub-view (inline) -->
+      <form id="cuAuthRecoveryForm" class="cu-auth-panel" novalidate>
+        <div class="cu-auth-field">
+          <label class="cu-auth-label" for="cuRecUser">نام کاربری *</label>
+          <input id="cuRecUser" name="username_username" type="text" class="cu-auth-input" dir="ltr" placeholder="نام کاربری" required />
+        </div>
+        <div class="cu-auth-field">
+          <label class="cu-auth-label" for="cuRecContact">ایمیل یا شماره همراه ثبت‌شده *</label>
+          <input id="cuRecContact" name="username_mail_mobile" type="text" class="cu-auth-input" dir="ltr" placeholder="ایمیل یا شماره موبایل" required />
+        </div>
+        <div class="cu-auth-sec-row">
+          <img id="cuSecImgRecovery" class="cu-auth-sec-img" alt="کد امنیتی" />
+          <button type="button" class="cu-auth-sec-refresh" data-cu-refresh-sec="recovery" title="تغییر کد امنیتی">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <input id="cuRecSec" name="g-recaptcha-response" type="text" class="cu-auth-input" dir="ltr" autocomplete="off" placeholder="کد امنیتی تصویر" required />
+        </div>
+        <button type="submit" class="cu-auth-submit">ارسال کد بازیابی گذرواژه</button>
+        <div class="cu-auth-sub-row">
+          <button type="button" class="cu-auth-sub-link" data-cu-auth-tab="login">بازگشت به ورود →</button>
+        </div>
+      </form>
+
+      <!-- Two-step confirmation code sub-view -->
+      <form id="cuAuthConfirmForm" class="cu-auth-panel" novalidate>
+        <p id="cuConfirmPrompt" style="font-size:12.5px; font-weight:700; color:var(--cu-ink); margin:0 0 10px;">کد تایید ارسال‌شده را وارد نمایید.</p>
+        <div class="cu-auth-field">
+          <label class="cu-auth-label" for="cuConfirmCode">کد تایید *</label>
+          <input id="cuConfirmCode" name="confirmcode" type="text" class="cu-auth-input" dir="ltr" autocomplete="off" placeholder="کد دریافتی" required />
+        </div>
+        <div class="cu-auth-sec-row">
+          <img id="cuSecImgConfirm" class="cu-auth-sec-img" alt="کد امنیتی" />
+          <button type="button" class="cu-auth-sec-refresh" data-cu-refresh-sec="confirm" title="تغییر کد امنیتی">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <input id="cuConfirmSec" name="g-recaptcha-response" type="text" class="cu-auth-input" dir="ltr" autocomplete="off" placeholder="کد امنیتی تصویر" required />
+        </div>
+        <button type="submit" class="cu-auth-submit">تایید نهایی</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pill = document.querySelector(".cu-nav-pill");
+  if (pill) {
+    var topLinks = Array.prototype.slice.call(pill.querySelectorAll(":scope > li > .cu-nav-link"));
+
+    function closeAllDropdowns(exceptLi) {
+      pill.querySelectorAll(":scope > li.is-open").forEach(function (li) {
+        if (li !== exceptLi) li.classList.remove("is-open");
+      });
+    }
+
+    function setActiveLink(targetLink) {
+      topLinks.forEach(function (el) { el.classList.remove("is-active"); });
+      if (targetLink) targetLink.classList.add("is-active");
+    }
+
+    topLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var li = link.closest("li");
+        var dropdown = li ? li.querySelector(":scope > .cu-dropdown-menu") : null;
+        setActiveLink(link);
+        if (dropdown) {
+          e.preventDefault();
+          e.stopPropagation();
+          var willOpen = !li.classList.contains("is-open");
+          closeAllDropdowns(li);
+          li.classList.toggle("is-open", willOpen);
+        } else {
+          closeAllDropdowns(null);
+        }
+      });
+    });
+
+    pill.querySelectorAll(".cu-dropdown-menu").forEach(function (menu) {
+      menu.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var parentLi = menu.closest("li");
+        var parentLink = parentLi ? parentLi.querySelector(":scope > .cu-nav-link") : null;
+        if (parentLink) setActiveLink(parentLink);
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!pill.contains(e.target)) closeAllDropdowns(null);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeAllDropdowns(null);
+    });
+
+    var path = decodeURIComponent(window.location.pathname || "/").toLowerCase();
+    if (path === "/" || path === "/index" || path === "") {
+      setActiveLink(pill.querySelector('[data-nav="home"]'));
+    } else if (path.indexOf("دوره") !== -1 || path.indexOf("تقویم") !== -1) {
+      setActiveLink(pill.querySelector('[data-nav="courses"]'));
+    } else if (path.indexOf("bazneshasteha") !== -1 || path.indexOf("maharat") !== -1 || path.indexOf("ketabkhani") !== -1 || path.indexOf("konkour") !== -1 || path.indexOf("فنی") !== -1) {
+      setActiveLink(pill.querySelector('[data-nav="services"]'));
+    } else if (path.indexOf("azmoon") !== -1 || path.indexOf("nazarsanji") !== -1) {
+      setActiveLink(pill.querySelector('[data-nav="exam"]'));
+    } else if (path.indexOf("tech") !== -1) {
+      setActiveLink(pill.querySelector('[data-nav="tech"]'));
+    } else if (path.indexOf("آفلاین") !== -1 || path.indexOf("offline") !== -1) {
+      setActiveLink(pill.querySelector('[data-nav="offline"]'));
+    } else if (path.indexOf("درباره") !== -1) {
+      setActiveLink(pill.querySelector('[data-nav="about"]'));
+    }
+  }
+
+  // Hydrate navbar auth state from Esprit loginstatus
+  var navAuthSlot = document.getElementById("cuNavAuthSlot");
+  var mobileAuthSlot = document.getElementById("cuMobileAuthSlot");
+
+  function syncNavAuthUI() {
+    if (!navAuthSlot) return;
+    var rawTxt = (navAuthSlot.textContent || "").trim();
+    if (!navAuthSlot.children.length || rawTxt.indexOf("[" + "esprit:") !== -1) {
+      navAuthSlot.innerHTML = "";
+      var a = document.createElement("a");
+      a.href = "/login";
+      a.className = "cu-cta-dark";
+      a.setAttribute("data-cu-auth-open", "login");
+      a.innerHTML = '<span>ورود / ثبت‌نام</span><span class="cu-cta-arrow">←</span>';
+      navAuthSlot.appendChild(a);
+    }
+
+    var loggedBox = navAuthSlot.querySelector('[data-cu-auth="1"]');
+    if (loggedBox) {
+      var pillBtn = loggedBox.querySelector(".cu-user-pill");
+      if (pillBtn) {
+        pillBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          loggedBox.classList.toggle("is-open");
+        });
+      }
+      document.addEventListener("click", function (ev) {
+        if (!loggedBox.contains(ev.target)) loggedBox.classList.remove("is-open");
+      });
+
+      if (mobileAuthSlot) {
+        mobileAuthSlot.innerHTML = "";
+        var dashBtn = document.createElement("a");
+        dashBtn.href = "/داشبورد-کاربری";
+        dashBtn.className = "cu-cta-dark";
+        dashBtn.style.cssText = "display:flex; justify-content:center; margin-bottom:8px;";
+        dashBtn.textContent = "داشبورد کاربری من ←";
+        mobileAuthSlot.appendChild(dashBtn);
+
+        var desktopForm = loggedBox.querySelector("form.cu-user-logout-form");
+        if (desktopForm) {
+          mobileAuthSlot.appendChild(desktopForm.cloneNode(true));
+        }
+      }
+    }
+  }
+  syncNavAuthUI();
+
+  // Direct Same-Origin Auth Controller (No iframe, stays inside modal)
+  var modal = document.getElementById("cuAuthModal");
+  var closeBtn = document.getElementById("cuAuthCloseBtn");
+  var alertBox = document.getElementById("cuAuthAlert");
+  var alreadyBox = document.getElementById("cuAuthAlreadyBox");
+  var loginForm = document.getElementById("cuAuthLoginForm");
+  var signupForm = document.getElementById("cuAuthSignupForm");
+  var recForm = document.getElementById("cuAuthRecoveryForm");
+  var confirmForm = document.getElementById("cuAuthConfirmForm");
+  var tabsWrap = modal ? modal.querySelector(".cu-auth-tabs") : null;
+  var tabs = modal ? Array.prototype.slice.call(modal.querySelectorAll(".cu-auth-tab")) : [];
+  var isLocal = window.location.protocol === "file:" || window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+
+  var authState = {
+    mode: "login",
+    csrf: "",
+    confirmHidden: {}
+  };
+
+  function showAlert(msg, kind) {
+    if (!alertBox) return;
+    if (!msg) {
+      alertBox.className = "cu-auth-alert";
+      alertBox.textContent = "";
+      return;
+    }
+    alertBox.className = "cu-auth-alert is-visible " + (kind === "success" ? "is-success" : (kind === "info" ? "is-info" : "is-error"));
+    alertBox.textContent = msg;
+  }
+
+  function refreshSec(mode) {
+    var map = {
+      login: "cuSecImgLogin",
+      signup: "cuSecImgSignup",
+      recovery: "cuSecImgRecovery",
+      confirm: "cuSecImgConfirm"
+    };
+    var id = map[mode || authState.mode] || "cuSecImgLogin";
+    var img = document.getElementById(id);
+    if (!img) return;
+    if (isLocal) {
+      var code = String(Math.floor(1000 + Math.random() * 9000));
+      var svgText = '<svg xmlns="http://www.w3.org/2000/svg" width="124" height="36" viewBox="0 0 124 36"><rect width="124" height="36" rx="8" fill="#f1f6fb"/><line x1="12" y1="26" x2="112" y2="10" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="24" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" letter-spacing="5" fill="#923d22">' + code + '</text></svg>';
+      img.setAttribute("src", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText));
+      return;
+    }
+    img.setAttribute("src", "/inc/" + "ajax.ashx?action=captcha&t=" + Date.now() + "&r=" + Math.floor(Math.random() * 10000));
+  }
+
+  function activatePanel(mode) {
+    authState.mode = mode;
+    [alreadyBox, loginForm, signupForm, recForm, confirmForm].forEach(function (el) {
+      if (el) el.classList.remove("is-active");
+    });
+    if (tabsWrap) {
+      tabsWrap.style.display = (mode === "login" || mode === "signup") ? "grid" : "none";
+    }
+    tabs.forEach(function (t) {
+      t.classList.toggle("is-active", t.getAttribute("data-cu-auth-tab") === mode);
+    });
+    if (mode === "already" && alreadyBox) alreadyBox.classList.add("is-active");
+    if (mode === "login" && loginForm) loginForm.classList.add("is-active");
+    if (mode === "signup" && signupForm) signupForm.classList.add("is-active");
+    if (mode === "recovery" && recForm) recForm.classList.add("is-active");
+    if (mode === "confirm" && confirmForm) confirmForm.classList.add("is-active");
+  }
+
+  function parseDoc(html) {
+    return new DOMParser().parseFromString(html || "", "text/html");
+  }
+
+  function extractCsrf(doc) {
+    var inp = doc.querySelector('input[name="csrf"]');
+    return inp ? inp.value : "";
+  }
+
+  function extractMessages(doc) {
+    var customErr = doc.querySelector("[data-cu-server-msg]");
+    var customOk = doc.querySelector("[data-cu-server-success]");
+    var err = customErr ? customErr.textContent.trim() : "";
+    var ok = customOk ? customOk.textContent.trim() : "";
+    if (!err) {
+      var legacyErr = doc.querySelector(".alert-danger, .es-alert-danger, .text-danger, .text-red-500");
+      if (legacyErr) err = legacyErr.textContent.trim();
+    }
+    if (!ok) {
+      var legacyOk = doc.querySelector(".alert-success, .es-alert-success");
+      if (legacyOk) ok = legacyOk.textContent.trim();
+    }
+    return { err: err, ok: ok };
+  }
+
+  function postToLogin(paramsObj) {
+    var body = new URLSearchParams();
+    Object.keys(paramsObj).forEach(function (k) {
+      if (paramsObj[k] !== undefined && paramsObj[k] !== null) body.append(k, String(paramsObj[k]));
+    });
+    return fetch("/login", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+      body: body.toString()
+    }).then(function (r) {
+      return r.text().then(function (txt) { return { status: r.status, url: r.url, doc: parseDoc(txt) }; });
+    });
+  }
+
+  function loadModeSession(mode) {
+    showAlert("", "info");
+    if (isLocal) {
+      activatePanel(mode);
+      refreshSec(mode);
+      return Promise.resolve();
+    }
+    return fetch("/login", { credentials: "same-origin" })
+      .then(function (r) {
+        return r.text().then(function (txt) { return { doc: parseDoc(txt) }; });
+      })
+      .then(function (res) {
+        var doc = res.doc;
+        if (doc.querySelector('input[name="espritaction"][value="logout"]') || doc.querySelector('[data-cu-auth="1"]')) {
+          authState.csrf = extractCsrf(doc);
+          activatePanel("already");
+          return;
+        }
+        var token = extractCsrf(doc);
+        if (token) authState.csrf = token;
+
+        if (mode === "login") {
+          activatePanel("login");
+          refreshSec("login");
+          return;
+        }
+        if (mode === "signup" || mode === "recovery") {
+          var actionName = mode === "signup" ? "signupform" : "recoveryform";
+          return postToLogin({ csrf: authState.csrf, espritaction: actionName }).then(function (stepRes) {
+            var t2 = extractCsrf(stepRes.doc);
+            if (t2) authState.csrf = t2;
+            activatePanel(mode);
+            refreshSec(mode);
+          });
+        }
+      })
+      .catch(function () {
+        activatePanel(mode);
+        refreshSec(mode);
+      });
+  }
+
+  function openModal(initialMode) {
+    if (!modal) return;
+    var drawer = document.getElementById("cuMobileDrawer");
+    if (drawer) drawer.classList.remove("is-open");
+    modal.hidden = false;
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    loadModeSession(initialMode || "login");
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    showAlert("", "info");
+  }
+
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest("[data-cu-auth-open]");
+    if (opener) {
+      e.preventDefault();
+      openModal(opener.getAttribute("data-cu-auth-open") || "login");
+      return;
+    }
+    var switcher = e.target.closest("[data-cu-auth-tab]");
+    if (switcher && modal && modal.contains(switcher)) {
+      loadModeSession(switcher.getAttribute("data-cu-auth-tab") || "login");
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    modal.querySelectorAll("[data-cu-refresh-sec]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        refreshSec(btn.getAttribute("data-cu-refresh-sec"));
+      });
+    });
+    modal.querySelectorAll("[data-cu-toggle-pass]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-cu-toggle-pass"));
+        if (!target) return;
+        target.type = target.type === "password" ? "text" : "password";
+      });
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && modal.classList.contains("is-open")) closeModal();
+  });
+
+  function collectHiddenInputs(formEl) {
+    var out = {};
+    if (!formEl) return out;
+    formEl.querySelectorAll('input[type="hidden"]').forEach(function (inp) {
+      if (inp.name) out[inp.name] = inp.value;
+    });
+    return out;
+  }
+
+  function setBusy(formEl, busy, defaultLabel) {
+    var btn = formEl ? formEl.querySelector('button[type="submit"]') : null;
+    if (!btn) return;
+    if (busy) {
+      btn.disabled = true;
+      btn.setAttribute("data-cu-orig", btn.textContent);
+      btn.textContent = "در حال پردازش...";
+    } else {
+      btn.disabled = false;
+      btn.textContent = btn.getAttribute("data-cu-orig") || defaultLabel || "ارسال";
+    }
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var u = (document.getElementById("cuLoginUser").value || "").trim();
+      var p = document.getElementById("cuLoginPass").value || "";
+      var c = (document.getElementById("cuLoginSec").value || "").trim();
+      if (!u || !p || !c) {
+        showAlert("لطفاً نام کاربری، کلمه عبور و کد امنیتی را کامل وارد کنید.", "error");
+        return;
+      }
+      setBusy(loginForm, true);
+      showAlert("", "info");
+      postToLogin({
+        csrf: authState.csrf,
+        username: u,
+        password: p,
+        "g-recaptcha-response": c,
+        espritaction: "login"
+      }).then(function (res) {
+        setBusy(loginForm, false);
+        var msgs = extractMessages(res.doc);
+        var confirmInput = res.doc.querySelector('input[name="confirmcode"]');
+        if (confirmInput) {
+          authState.confirmHidden = collectHiddenInputs(confirmInput.closest("form"));
+          document.getElementById("cuConfirmPrompt").textContent = msgs.err || msgs.ok || "کد تایید دوعاملی ارسال‌شده را وارد نمایید.";
+          activatePanel("confirm");
+          refreshSec("confirm");
+          return;
+        }
+        var loggedIn = !!res.doc.querySelector('input[name="espritaction"][value="logout"]') ||
+                       !!res.doc.querySelector('[data-cu-auth="1"]') ||
+                       (!res.doc.querySelector('input[name="password"][required]') && !msgs.err);
+        if (loggedIn) {
+          showAlert("ورود با موفقیت انجام شد! در حال انتقال به داشبورد کاربری...", "success");
+          setTimeout(function () { window.location.href = "/داشبورد-کاربری"; }, 700);
+          return;
+        }
+        showAlert(msgs.err || "نام کاربری، کلمه عبور یا کد امنیتی نادرست است.", "error");
+        var t2 = extractCsrf(res.doc);
+        if (t2) authState.csrf = t2;
+        document.getElementById("cuLoginSec").value = "";
+        refreshSec("login");
+      }).catch(function () {
+        setBusy(loginForm, false);
+        showAlert("خطا در برقراری ارتباط با سرور احراز هویت. لطفاً دوباره تلاش کنید.", "error");
+      });
+    });
+  }
+
+  if (signupForm) {
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fn = (document.getElementById("cuSignFirst").value || "").trim();
+      var ln = (document.getElementById("cuSignLast").value || "").trim();
+      var ph = (document.getElementById("cuSignPhone").value || "").trim();
+      var nc = (document.getElementById("cuSignNational").value || "").trim();
+      var em = (document.getElementById("cuSignEmail").value || "").trim();
+      var gn = document.getElementById("cuSignGender").value || "1";
+      var un = (document.getElementById("cuSignUser").value || "").trim();
+      var pw = document.getElementById("cuSignPass").value || "";
+      var rp = document.getElementById("cuSignRePass").value || "";
+      var cp = (document.getElementById("cuSignSec").value || "").trim();
+
+      if (!fn || !ln || !ph || !un || !pw || !cp) {
+        showAlert("لطفاً تمام فیلدهای ستاره‌دار و کد امنیتی را تکمیل نمایید.", "error");
+        return;
+      }
+      if (pw !== rp) {
+        showAlert("کلمه عبور و تکرار آن یکسان نیستند.", "error");
+        return;
+      }
+      setBusy(signupForm, true);
+      showAlert("", "info");
+      postToLogin({
+        csrf: authState.csrf,
+        firstname: fn,
+        lastname: ln,
+        tellphon: ph,
+        national_code: nc,
+        email: em,
+        gender: gn,
+        username: un,
+        password: pw,
+        repassword: rp,
+        "g-recaptcha-response": cp,
+        espritaction: "signup"
+      }).then(function (res) {
+        setBusy(signupForm, false);
+        var msgs = extractMessages(res.doc);
+        var confirmInput = res.doc.querySelector('input[name="confirmcode"]');
+        if (confirmInput) {
+          authState.confirmHidden = collectHiddenInputs(confirmInput.closest("form"));
+          document.getElementById("cuConfirmPrompt").textContent = msgs.ok || msgs.err || "کد تایید ارسال‌شده را وارد نمایید.";
+          activatePanel("confirm");
+          refreshSec("confirm");
+          return;
+        }
+        var isSignupStill = !!res.doc.querySelector('input[name="repassword"]');
+        if (!isSignupStill && !msgs.err) {
+          showAlert(msgs.ok || "ثبت‌نام با موفقیت انجام شد! اکنون وارد حساب خود شوید.", "success");
+          setTimeout(function () {
+            document.getElementById("cuLoginUser").value = un;
+            loadModeSession("login");
+          }, 1200);
+          return;
+        }
+        showAlert(msgs.err || "اطلاعات واردشده معتبر نیست یا کد امنیتی نادرست است.", "error");
+        var t2 = extractCsrf(res.doc);
+        if (t2) authState.csrf = t2;
+        document.getElementById("cuSignSec").value = "";
+        refreshSec("signup");
+      }).catch(function () {
+        setBusy(signupForm, false);
+        showAlert("خطا در ارتباط با سرور هنگام ثبت‌نام؛ لطفاً دوباره تلاش کنید.", "error");
+      });
+    });
+  }
+
+  if (recForm) {
+    recForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var u = (document.getElementById("cuRecUser").value || "").trim();
+      var c = (document.getElementById("cuRecContact").value || "").trim();
+      var cap = (document.getElementById("cuRecSec").value || "").trim();
+      if (!u || !c || !cap) {
+        showAlert("نام کاربری، ایمیل یا موبایل و کد امنیتی الزامی است.", "error");
+        return;
+      }
+      setBusy(recForm, true);
+      showAlert("", "info");
+      postToLogin({
+        csrf: authState.csrf,
+        username_username: u,
+        username_mail_mobile: c,
+        "g-recaptcha-response": cap,
+        espritaction: "recoveryformconfirmform"
+      }).then(function (res) {
+        setBusy(recForm, false);
+        var msgs = extractMessages(res.doc);
+        var confirmInput = res.doc.querySelector('input[name="confirmcode"]');
+        if (confirmInput) {
+          authState.confirmHidden = collectHiddenInputs(confirmInput.closest("form"));
+          document.getElementById("cuConfirmPrompt").textContent = msgs.ok || "کد بازیابی ارسال‌شده را وارد نمایید.";
+          activatePanel("confirm");
+          refreshSec("confirm");
+          return;
+        }
+        showAlert(msgs.ok || msgs.err || "در صورت تطابق اطلاعات، راهنمای بازیابی ارسال شد.", msgs.err ? "error" : "success");
+        var t2 = extractCsrf(res.doc);
+        if (t2) authState.csrf = t2;
+        document.getElementById("cuRecSec").value = "";
+        refreshSec("recovery");
+      }).catch(function () {
+        setBusy(recForm, false);
+        showAlert("خطا در ارسال درخواست بازیابی رمز.", "error");
+      });
+    });
+  }
+
+  if (confirmForm) {
+    confirmForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = (document.getElementById("cuConfirmCode").value || "").trim();
+      var cap = (document.getElementById("cuConfirmSec").value || "").trim();
+      if (!code || !cap) {
+        showAlert("لطفاً کد تایید و کد امنیتی را وارد نمایید.", "error");
+        return;
+      }
+      setBusy(confirmForm, true);
+      var payload = Object.assign({}, authState.confirmHidden, {
+        confirmcode: code,
+        "g-recaptcha-response": cap
+      });
+      postToLogin(payload).then(function (res) {
+        setBusy(confirmForm, false);
+        var msgs = extractMessages(res.doc);
+        if (!res.doc.querySelector('input[name="confirmcode"]') && !msgs.err) {
+          showAlert(msgs.ok || "احراز هویت با موفقیت انجام شد!", "success");
+          setTimeout(function () { window.location.href = "/داشبورد-کاربری"; }, 1000);
+          return;
+        }
+        showAlert(msgs.err || "کد تایید یا کد امنیتی نادرست است.", "error");
+        document.getElementById("cuConfirmSec").value = "";
+        refreshSec("confirm");
+      }).catch(function () {
+        setBusy(confirmForm, false);
+        showAlert("خطا در ارسال کد تایید.", "error");
+      });
+    });
+  }
+
+  var quickLogout = document.getElementById("cuAuthQuickLogout");
+  if (quickLogout) {
+    quickLogout.addEventListener("click", function () {
+      postToLogin({ csrf: authState.csrf, espritaction: "logout" }).then(function () {
+        window.location.reload();
+      });
+    });
+  }
+})();
+</script>
+
+      <div class="cu-inner-breadcrumb">
+        <span>خانه</span><span style="opacity:.45;">/</span><span>داشبورد کاربری</span>
+      </div>
+      <div class="cu-inner-hero-title">
+        <span class="cu-pill" style="background:rgba(255,255,255,0.85);">پورتال جامع فراگیران</span>
+        <h1 style="margin:10px 0 6px; font-size:clamp(22px,3vw,32px); font-weight:900; color:var(--cu-ink);">داشبورد کاربری و میز کار آموزشی</h1>
+        <p style="margin:0; font-size:13.5px; color:#52525b;">مدیریت پروفایل، ثبت‌نام دوره‌ها، دسترسی به کلاس‌های آنلاین و پیگیری درخواست‌ها</p>
+      </div>
+    </header>
+  </div>
+  <main class="cu-container" style="padding:36px 0 64px;">
+    <section class="cu-dash-shell" id="cuDashRoot" dir="rtl">
+  <div id="cuDashLoginBoxSlot">[esprit:login-box]</div>
+
+  <!-- Guest Preview Strip (visible only when signed out) -->
+  <div id="cuDashGuestStrip" style="display:none;">
+    <div class="cu-dash-quick-grid">
+      <div class="cu-dash-service-card">
+        <div>
+          <div class="cu-dash-service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 class="cu-dash-service-title" style="margin-top:10px;">دسترسی یکپارچه به آموزش‌ها</h3>
+          <p class="cu-dash-service-desc">مشاهده سریع تقویم آموزشی، کلاس‌های آنلاین، دوره‌های آفلاین ویدیویی و منابع آزمون.</p>
+        </div>
+      </div>
+      <div class="cu-dash-service-card">
+        <div>
+          <div class="cu-dash-service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+          </div>
+          <h3 class="cu-dash-service-title" style="margin-top:10px;">ثبت و پیگیری درخواست‌ها</h3>
+          <p class="cu-dash-service-desc">ثبت درخواست دوره‌های فنی حرفه‌ای، طرح هر خانه یک ماهر و مشاهده سوابق فرم‌های ثبت‌شده.</p>
+        </div>
+      </div>
+      <div class="cu-dash-service-card">
+        <div>
+          <div class="cu-dash-service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3 class="cu-dash-service-title" style="margin-top:10px;">پروفایل و حساب کاربری</h3>
+          <p class="cu-dash-service-desc">مدیریت مشخصات فردی، شماره تماس، کد ملی و اطلاعات ارتباطی در یک پنل متمرکز.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Learner Workspace -->
+  <div id="cuDashWorkspace" style="display:none;">
+    <div class="cu-dash-kpi-grid">
+      <div class="cu-dash-kpi-card">
+        <div class="cu-dash-kpi-label">وضعیت حساب کاربری</div>
+        <div class="cu-dash-kpi-val" style="color:#15803d;">فعال و تاییدشده</div>
+      </div>
+      <div class="cu-dash-kpi-card">
+        <div class="cu-dash-kpi-label">شناسه کاربری</div>
+        <div class="cu-dash-kpi-val" id="cuDashKpiUser" dir="ltr" style="text-align:right;">—</div>
+      </div>
+      <div class="cu-dash-kpi-card">
+        <div class="cu-dash-kpi-label">نام فراگیر</div>
+        <div class="cu-dash-kpi-val" id="cuDashKpiName">—</div>
+      </div>
+      <div class="cu-dash-kpi-card">
+        <div class="cu-dash-kpi-label">درگاه کلاس آنلاین</div>
+        <div class="cu-dash-kpi-val"><a href="https://vclass.webazno.ir" target="_blank" rel="noopener" style="color:var(--cu-copper-700); text-decoration:none; font-size:15px;">ورود به vclass ↗</a></div>
+      </div>
+    </div>
+
+    <div class="cu-dash-tabs" role="tablist">
+      <button type="button" class="cu-dash-tab is-active" data-cu-dash-tab="overview">میز کار آموزشی</button>
+      <button type="button" class="cu-dash-tab" data-cu-dash-tab="forms">ثبت‌نام و درخواست دوره</button>
+      <button type="button" class="cu-dash-tab" data-cu-dash-tab="profile">پروفایل و سوابق ثبت‌نام</button>
+    </div>
+
+    <!-- Tab 1: Overview -->
+    <div class="cu-dash-panel is-active" id="cuDashPanelOverview" style="margin-top:16px;">
+      <div class="cu-dash-quick-grid">
+        <a href="/دوره-های-آموزشی" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">دوره‌های آموزشی تخصصی</h3>
+            <p class="cu-dash-service-desc">مرور کامل دوره‌های حضوری و نیمه‌حضوری در تمام دپارتمان‌های تخصصی.</p>
+          </div>
+          <span class="cu-dash-service-go">مشاهده لیست دوره‌ها ←</span>
+        </a>
+
+        <a href="/تقویم-آموزشی" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">تقویم آموزشی</h3>
+            <p class="cu-dash-service-desc">برنامه زمان‌بندی برگزاری دوره‌ها و جستجوی تاریخ شروع کلاس‌ها.</p>
+          </div>
+          <span class="cu-dash-service-go">باز کردن تقویم ←</span>
+        </a>
+
+        <a href="https://vclass.webazno.ir" target="_blank" rel="noopener" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">کلاس مجازی و دوره‌های آنلاین</h3>
+            <p class="cu-dash-service-desc">ورود به سامانه کلاس آنلاین و آموزش مجازی فراگیران امور آموزش.</p>
+          </div>
+          <span class="cu-dash-service-go">ورود به کلاس آنلاین ↗</span>
+        </a>
+
+        <a href="/آموزش-آفلاین" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">دوره‌های آفلاین ویدیویی</h3>
+            <p class="cu-dash-service-desc">تماشای جلسات ضبط‌شده، آموزش‌های مهارت‌محور و دانلود جزوات کاربردی.</p>
+          </div>
+          <span class="cu-dash-service-go">مشاهده کلاس‌ها ←</span>
+        </a>
+
+        <a href="/azmoon" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">منابع و راهنمای آزمون</h3>
+            <p class="cu-dash-service-desc">دسترسی به منابع آزمون‌های ایمنی، تخصصی و راهنمای شرکت در ارزشیابی.</p>
+          </div>
+          <span class="cu-dash-service-go">مشاهده منابع ←</span>
+        </a>
+
+        <a href="/ketabkhani" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">مسابقات کتابخوانی</h3>
+            <p class="cu-dash-service-desc">شرکت در مسابقات کتابخوانی، پادکست‌ها و مشاهده اطلاع‌رسانی برگزیدگان.</p>
+          </div>
+          <span class="cu-dash-service-go">ورود به بخش مسابقات ←</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 2: Forms & Requests -->
+    <div class="cu-dash-panel" id="cuDashPanelForms" style="margin-top:16px;">
+      <div class="cu-dash-quick-grid">
+        <a href="/درخواست-دوره-های-فنی-حرفه-ای" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">درخواست دوره‌های فنی حرفه‌ای</h3>
+            <p class="cu-dash-service-desc">ثبت نیاز آموزشی جدید یا درخواست برگزاری دوره تخصصی در کارگاه‌های فنی.</p>
+          </div>
+          <span class="cu-dash-service-go">ثبت درخواست ←</span>
+        </a>
+
+        <a href="/maharat" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">طرح هر خانه یک ماهر</h3>
+            <p class="cu-dash-service-desc">ثبت‌نام در دوره‌های مهارت‌آموزی و توانمندسازی خانواده کارکنان.</p>
+          </div>
+          <span class="cu-dash-service-go">ثبت‌نام در طرح ←</span>
+        </a>
+
+        <a href="/bazneshasteha" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">انتقال تجربیات بازنشستگان</h3>
+            <p class="cu-dash-service-desc">فرم ثبت سوابق، تجربیات تخصصی و آمادگی تدریس بازنشستگان مجتمع.</p>
+          </div>
+          <span class="cu-dash-service-go">تکمیل فرم ←</span>
+        </a>
+
+        <a href="/konkour" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">دوره‌های کنکور ویژه فرزندان</h3>
+            <p class="cu-dash-service-desc">ثبت‌نام و دریافت برنامه‌های مشاوره و آمادگی کنکور فرزندان پرسنل.</p>
+          </div>
+          <span class="cu-dash-service-go">مشاهده و ثبت‌نام ←</span>
+        </a>
+
+        <a href="/nazarsanji" class="cu-dash-service-card">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">نظرسنجی دوره‌های خانواده</h3>
+            <p class="cu-dash-service-desc">ثبت دیدگاه‌ها و ارزیابی کیفیت دوره‌های برگزارشده جهت بهبود خدمات.</p>
+          </div>
+          <span class="cu-dash-service-go">شرکت در نظرسنجی ←</span>
+        </a>
+
+        <a href="/سوابق-ثبت-نام" class="cu-dash-service-card" style="border-color:var(--cu-copper-200); background:linear-gradient(135deg,#fff,#fdf6f2);">
+          <div>
+            <div class="cu-dash-service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#923d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="cu-dash-service-title" style="margin-top:10px;">سوابق و رکوردهای ثبت‌شده من</h3>
+            <p class="cu-dash-service-desc">مشاهده فهرست کامل فرم‌ها و ثبت‌نام‌هایی که با این حساب کاربری ارسال کرده‌اید.</p>
+          </div>
+          <span class="cu-dash-service-go">مشاهده سوابق ←</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 3: Profile & Submissions -->
+    <div class="cu-dash-panel" id="cuDashPanelProfile" style="margin-top:16px;">
+      <div class="cu-dash-card-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:17px; font-weight:900; color:var(--cu-ink);">مشخصات پروفایل کاربری</h3>
+            <p style="margin:0; font-size:12px; color:var(--cu-muted);">اطلاعات ثبت‌شده شما در سیستم مدیریت کاربران پورتال آموزش</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="/ویرایش-پروفایل" class="cu-dash-btn is-primary">مشاهده و ویرایش پروفایل ✎</a>
+          </div>
+        </div>
+
+        <div class="cu-dash-profile-fields" id="cuDashProfileFields">
+          <div class="cu-dash-profile-item">
+            <small>نام و نام خانوادگی</small>
+            <strong id="cuProfFullName">—</strong>
+          </div>
+          <div class="cu-dash-profile-item">
+            <small>نام کاربری</small>
+            <strong id="cuProfUser" dir="ltr">—</strong>
+          </div>
+        </div>
+
+        <div id="cuDashLiveProfileMount" style="margin-top:16px;"></div>
+      </div>
+
+      <div class="cu-dash-card-box" style="margin-top:16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:16px; font-weight:900; color:var(--cu-ink);">فرم‌ها و درخواست‌های ارسال‌شده</h3>
+            <p style="margin:0; font-size:12px; color:var(--cu-muted);">گزارش ثبت‌نام‌ها و فرم‌های تکمیل‌شده مرتبط با حساب شما</p>
+          </div>
+          <a href="/سوابق-ثبت-نام" class="cu-dash-btn">مشاهده تمام سوابق ↗</a>
+        </div>
+        <div id="cuDashRecordsMount" style="font-size:13px; color:#52525b;">
+          در حال دریافت وضعیت سوابق ثبت‌شده...
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var slot = document.getElementById("cuDashLoginBoxSlot");
+  var workspace = document.getElementById("cuDashWorkspace");
+  var guestStrip = document.getElementById("cuDashGuestStrip");
+  if (!slot || !workspace) return;
+
+  var rawSlotText = (slot.textContent || "").trim();
+  if (!slot.children.length || rawSlotText.indexOf("[esprit:") !== -1) {
+    var isDemoUser = (window.location.search || "").indexOf("demo=user") !== -1;
+    if (isDemoUser) {
+      slot.innerHTML = "";
+      var demoHero = document.createElement("div");
+      demoHero.className = "cu-lb-state";
+      demoHero.setAttribute("data-cu-auth", "1");
+      demoHero.setAttribute("data-cu-username", "sample_learner");
+      demoHero.setAttribute("data-cu-fullname", "فراگیر نمونه سرچشمه");
+      demoHero.setAttribute("data-cu-initial", "ف");
+      demoHero.innerHTML = '<div class="cu-dash-hero"><div class="cu-dash-identity"><div class="cu-dash-avatar-lg">ف</div><div><h2 class="cu-dash-hello">سلام فراگیر نمونه سرچشمه، خوش آمدید</h2><div class="cu-dash-meta-row"><span class="cu-dash-badge is-copper">فراگیر پورتال آموزش</span><span class="cu-dash-badge" dir="ltr">@sample_learner</span></div></div></div><div class="cu-dash-hero-actions"><a href="/ویرایش-پروفایل" class="cu-dash-btn is-primary">مشاهده و ویرایش پروفایل ✎</a><button type="button" class="cu-dash-btn is-danger">خروج</button></div></div>';
+      slot.appendChild(demoHero);
+    } else {
+      slot.innerHTML = '<div class="cu-lb-state" data-cu-auth="0"><div class="cu-dash-guest-card"><h2>ورود به پنل کاربری و میز کار آموزشی</h2><p>با ورود به حساب کاربری یا ثبت‌نام در پورتال آموزش مجتمع مس سرچشمه رفسنجان، به داشبورد اختصاصی خود، اطلاعات پروفایل، فهرست درخواست‌های دوره، کلاس‌های آنلاین، محتوای آفلاین و آزمون‌ها دسترسی یکجا خواهید داشت.</p><div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;"><button type="button" class="cu-dash-btn is-primary" data-cu-auth-open="login">ورود به حساب کاربری ←</button><button type="button" class="cu-dash-btn" data-cu-auth-open="signup">ثبت‌نام فراگیر جدید</button></div></div></div>';
+    }
+  }
+
+  var stateEl = slot.querySelector(".cu-lb-state[data-cu-auth]") || document.querySelector("#cuNavAuthSlot [data-cu-auth]");
+  var isAuth = stateEl && stateEl.getAttribute("data-cu-auth") === "1";
+
+  if (!isAuth) {
+    if (guestStrip) guestStrip.style.display = "block";
+    workspace.style.display = "none";
+    return;
+  }
+
+  workspace.style.display = "block";
+  if (guestStrip) guestStrip.style.display = "none";
+
+  var fullName = (stateEl.getAttribute("data-cu-fullname") || "").trim() || "کاربر گرامی";
+  var userName = (stateEl.getAttribute("data-cu-username") || "").trim() || "user";
+  document.getElementById("cuDashKpiUser").textContent = "@" + userName;
+  document.getElementById("cuDashKpiName").textContent = fullName;
+  document.getElementById("cuProfFullName").textContent = fullName;
+  document.getElementById("cuProfUser").textContent = "@" + userName;
+
+  var dashTabs = Array.prototype.slice.call(document.querySelectorAll("[data-cu-dash-tab]"));
+  var panelMap = {
+    overview: document.getElementById("cuDashPanelOverview"),
+    forms: document.getElementById("cuDashPanelForms"),
+    profile: document.getElementById("cuDashPanelProfile")
+  };
+
+  dashTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-cu-dash-tab");
+      dashTabs.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      Object.keys(panelMap).forEach(function (k) {
+        if (panelMap[k]) panelMap[k].classList.toggle("is-active", k === key);
+      });
+    });
+  });
+
+  if (window.location.protocol !== "file:") {
+    fetch("/ویرایش-پروفایل", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (html) {
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var es = doc.querySelector("#es-content");
+        var mount = document.getElementById("cuDashLiveProfileMount");
+        if (es && mount && es.textContent.trim().length > 10) {
+          mount.innerHTML = "";
+          var cloned = es.cloneNode(true);
+          cloned.querySelectorAll("script").forEach(function (s) { s.remove(); });
+          mount.appendChild(cloned);
+        }
+      })
+      .catch(function () {});
+
+    fetch("/سوابق-ثبت-نام", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (html) {
+        var mount = document.getElementById("cuDashRecordsMount");
+        if (!mount) return;
+        if (!html) {
+          mount.textContent = "برای مشاهده جزئیات فرم‌های ثبت‌شده از دکمه «مشاهده تمام سوابق» استفاده کنید.";
+          return;
+        }
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var es = doc.querySelector("#es-content");
+        if (es && es.textContent.trim().length > 10) {
+          mount.innerHTML = "";
+          var cloned = es.cloneNode(true);
+          cloned.querySelectorAll("script").forEach(function (s) { s.remove(); });
+          mount.appendChild(cloned);
+        } else {
+          mount.textContent = "هنوز رکورد فرمی برای این حساب کاربری ثبت نشده است.";
+        }
+      })
+      .catch(function () {
+        var mount = document.getElementById("cuDashRecordsMount");
+        if (mount) mount.textContent = "برای مشاهده سوابق ثبت‌نام روی «مشاهده تمام سوابق» کلیک کنید.";
+      });
+  } else {
+    var rMount = document.getElementById("cuDashRecordsMount");
+    if (rMount) rMount.textContent = "در حالت پیش‌نمایش محلی، رکوردهای فرم پس از انتشار روی سرور نمایش داده می‌شوند.";
+  }
+})();
+</script>
+
+  </main>
+</body>
+</html>

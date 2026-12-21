@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌نمایش کارت‌های جدید کتابخوانی و پادکست</title>
+  <link rel="stylesheet" href="copper_home.css" />
+  <link rel="stylesheet" href="cu_rd_orig.css" />
+</head>
+<body class="cu-body" style="background: linear-gradient(180deg, #eef6fd 0%, #f8fafc 40%, #ffffff 100%); padding: 18px;">
+  <div class="cu-container"><div id="es-content" class="cu-inner-card">
+    <div id="cuReadingHost"></div>
+  </div></div>
+  <script>
+    fetch("/static_reading_club.html?v=" + Date.now())
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var host = document.getElementById("cuReadingHost");
+        host.innerHTML = html;
+        host.querySelectorAll("script").forEach(function (oldSc) {
+          var ns = document.createElement("script");
+          ns.textContent = oldSc.textContent;
+          document.body.appendChild(ns);
+        });
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌نمایش داشبورد تحلیلی آموزش | مجتمع مس سرچشمه</title>
+  <link rel="stylesheet" href="copper_home.css" />
+  <style>
+    .cu-prev-switcher {
+      max-width: 1360px;
+      margin: 14px auto 8px;
+      padding: 10px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "dana", Tahoma, sans-serif;
+      font-size: 12px;
+    }
+    .cu-prev-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cu-prev-links a {
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+    }
+    .cu-prev-links a.is-on { background: #c8643c; color: #ffffff; }
+  </style>
+</head>
+<body class="cu-body" style="background: linear-gradient(180deg, #eef6fd 0%, #f8fafc 38%, #ffffff 100%); min-height: 100vh; padding: 0 18px;">
+  <div class="cu-prev-switcher">
+    <div><b>پیش‌نمایش محلی ۳ سطح دسترسی در CMS:</b></div>
+    <div class="cu-prev-links">
+      <a href="?role=admin&bundle=bundle_full.json" data-r="admin">۱. ادمین آمار</a>
+      <a href="?role=manager&bundle=bundle_full.json" data-r="manager">۲. مدیر آموزش</a>
+      <a href="?role=external&bundle=bundle_dep_01.json" data-r="external">۳. مدیر بیرونی (تولید و بهره‌برداری سرچشمه)</a>
+      <a href="?role=external&bundle=bundle_dep_03.json" data-r="external2">۴. مدیر بیرونی (مهندسی و توسعه سرچشمه)</a>
+    </div>
+  </div>
+  <div id="cuAnalyticsRoot" data-role="manager" data-base="/analytics_bundles/" data-bundle="bundle_full.json"></div>
+  <div id="cuInject"></div>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var r = p.get("role") || "manager";
+      var b = p.get("bundle") || "bundle_full.json";
+      document.querySelectorAll(".cu-prev-links a").forEach(function (a) {
+        if ((r === "external" && b === "bundle_dep_03.json" && a.getAttribute("data-r") === "external2") ||
+            (r === "external" && b !== "bundle_dep_03.json" && a.getAttribute("data-r") === "external") ||
+            (r !== "external" && a.getAttribute("data-r") === r)) {
+          a.classList.add("is-on");
+        }
+      });
+      fetch("/static_analytics_dashboard.html?v=" + Date.now())
+        .then(function (res) { return res.text(); })
+        .then(function (html) {
+          var host = document.getElementById("cuInject");
+          host.innerHTML = html;
+          host.querySelectorAll("script").forEach(function (oldSc) {
+            var ns = document.createElement("script");
+            ns.textContent = oldSc.textContent;
+            document.body.appendChild(ns);
+          });
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-21 08:19",
+  "active_year": 1405,
+  "ytd_end_md": "09/29",
+  "ytd_label": "29 آذر",
+  "years_available": [
+    1402,
+    1403,
+    1404,
+    1405
+  ],
+  "creator_summary": {
+    "sarcheshmeh_users": 29,
+    "other_users": 30,
+    "sarcheshmeh_classes": 3416,
+    "other_classes": 1308
+  },
+  "full_bundle": {
+    "file": "bundle_full.json",
+    "size_kb": 839.0,
+    "label": "کل مجتمع (ادمین / کاربر آموزش)"
+  },
+  "hse_bundle": {
+    "file": "bundle_hse.json",
+    "size_kb": 361.8,
+    "label": "مدیر HSE (فقط دوره‌های ایمنی)"
+  },
+  "deputies": [
+    {
+      "id": "dep_01",
+      "name": "معاونت تولید و بهره برداری(سرچشمه)",
+      "file": "bundle_dep_01.json",
+      "size_kb": 53.7,
+      "presence_hours": 103479.0,
+      "classes": 1679
+    },
+    {
+      "id": "dep_02",
+      "name": "معاون بهره برداری(سرچشمه)",
+      "file": "bundle_dep_02.json",
+      "size_kb": 47.3,
+      "presence_hours": 65254.0,
+      "classes": 1441
+    },
+    {
+      "id": "dep_03",
+      "name": "معاون بهره برداری شهربابک",
+      "file": "bundle_dep_03.json",
+      "size_kb": 49.5,
+      "presence_hours": 136.0,
+      "classes": 13
+    },
+    {
+      "id": "dep_04",
+      "name": "مدیر مجتمع مس سرچشمه",
+      "file": "bundle_dep_04.json",
+      "size_kb": 42.2,
+      "presence_hours": 49171.0,
+      "classes": 844
+    },
+    {
+      "id": "dep_05",
+      "name": "معاون فنی و مهندسی (سرچشمه)",
+      "file": "bundle_dep_05.json",
+      "size_kb": 39.2,
+      "presence_hours": 39181.0,
+      "classes": 977
+    },
+    {
+      "id": "dep_06",
+      "name": "معاون منابع انسانی و پشتیبانی (سرچشمه)",
+      "file": "bundle_dep_06.json",
+      "size_kb": 46.8,
+      "presence_hours": 24140.0,
+      "classes": 790
+    },
+    {
+      "id": "dep_07",
+      "name": "معاونت مهندسی و توسعه- شهربابک",
+      "file": "bundle_dep_07.json",
+      "size_kb": 40.7,
+      "presence_hours": 30.0,
+      "classes": 5
+    },
+    {
+      "id": "dep_08",
+      "name": "معاون مهندسی و مدیریت انرژی(سرچشمه)",
+      "file": "bundle_dep_08.json",
+      "size_kb": 31.9,
+      "presence_hours": 14818.0,
+      "classes": 609
+    },
+    {
+      "id": "dep_09",
+      "name": "معاون پشتیبانی شهربابک",
+      "file": "bundle_dep_09.json",
+      "size_kb": 41.1,
+      "presence_hours": 234.0,
+      "classes": 10
+    },
+    {
+      "id": "dep_10",
+      "name": "معاون مهندسی و توسعه(سرچشمه)",
+      "file": "bundle_dep_10.json",
+      "size_kb": 36.8,
+      "presence_hours": 12928.0,
+      "classes": 572
+    },
+    {
+      "id": "dep_11",
+      "name": "معاون تولید و بهره برداری (سونگون)",
+      "file": "bundle_dep_11.json",
+      "size_kb": 32.4,
+      "presence_hours": 4.0,
+      "classes": 3
+    },
+    {
+      "id": "dep_12",
+      "name": "مدیر مجتمع مس شهربابک",
+      "file": "bundle_dep_12.json",
+      "size_kb": 37.3,
+      "presence_hours": 144.0,
+      "classes": 8
+    }
+  ]
+}

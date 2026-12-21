@@ -93,7 +93,7 @@ class BundleConverterApp:
         ).pack(fill="x")
         tk.Label(
             hdr,
-            text="خروجی بدون اطلاعات هویتی (کد ملی حذف می‌شود) — تولید هم‌زمان بسته کل شرکت و بسته‌های ایزوله معاونت‌ها",
+            text="خروجی بدون اطلاعات هویتی (کد ملی حذف می‌شود) — تفکیک حوزه سرچشمه/دیگر حوزه‌ها، کارکنان/غیرکارکنان، بسته HSE و معاونت‌ها",
             bg="#0f172a",
             fg="#cbd5e1",
             font=("Tahoma", 9),
@@ -375,13 +375,18 @@ class BundleConverterApp:
                     self.btn_run.configure(state="normal", text="تولید بسته‌های JSON برای CMS")
                     yr = payload.get("active_year", "")
                     n_dep = len(payload.get("deputies", []))
-                    self.var_status.set(f"تکمیل شد! سال فعال: {yr} | ۱ بسته کامل + {n_dep} بسته معاونت ساخته شد.")
+                    cs = payload.get("creator_summary", {})
+                    sc_c = cs.get("sarcheshmeh_classes", "")
+                    ot_c = cs.get("other_classes", "")
+                    extra = f" | سرچشمه: {sc_c} / دیگر حوزه‌ها: {ot_c} کلاس" if cs else ""
+                    self.var_status.set(f"تکمیل شد! سال فعال: {yr} | کل + HSE + {n_dep} معاونت{extra}")
                     messagebox.showinfo(
                         "موفق",
                         f"فایل‌های JSON با موفقیت ساخته شدند.\n\n"
                         f"سال فعال: {yr}\n"
-                        f"تعداد بسته‌های معاونت: {n_dep}\n"
-                        f"مسیر خروجی:\n{self.var_out.get()}",
+                        f"بسته کامل (کل شرکت) + بسته HSE (ایمنی) + {n_dep} بسته معاونت\n"
+                        + (f"تفکیک ایجادکنندگان: حوزه سرچشمه ({sc_c} کلاس) | دیگر حوزه‌ها ({ot_c} کلاس)\n" if cs else "")
+                        + f"مسیر خروجی:\n{self.var_out.get()}",
                     )
                 elif kind == "error":
                     self.running = False

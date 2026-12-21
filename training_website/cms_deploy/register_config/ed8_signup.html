@@ -1,0 +1,71 @@
+<div class="cu-auth-page-wrap is-wide">
+  <div class="cu-auth-page-card">
+    <div class="cu-auth-page-hero">
+      <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی آموزش" />
+      <div>
+        <h1 class="cu-auth-page-title">{signuptitle}</h1>
+        <p class="cu-auth-page-sub">حساب کاربری فراگیران امور آموزش مجتمع مس سرچشمه</p>
+      </div>
+    </div>
+
+    <div data-cu-server-msg style="color:#b91c1c; font-size:12.5px; font-weight:700; margin-bottom:10px;">{signupmsg}</div>
+
+    <form action="" method="post">
+      <div class="cu-auth-grid-2">
+        <fieldset>
+          <label class="cu-auth-label" for="firstname">{firstname_Placeholder}</label>
+          <input name="firstname" id="firstname" value="{firstname_value}" required="" type="text" autocomplete="off" />
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="lastname">{lastname_Placeholder}</label>
+          <input type="text" autocomplete="off" name="lastname" id="lastname" value="{lastname_value}" required="" />
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="email">{email_Placeholder}</label>
+          <input type="email" autocomplete="off" dir="ltr" name="email" id="email" value="{email_value}" />
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="tellphon">{tellphon_Placeholder}</label>
+          <input type="text" autocomplete="off" dir="ltr" name="tellphon" id="tellphon" value="{tellphon_value}" required="" />
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="national_code">{national_code_Placeholder}</label>
+          <input type="text" dir="ltr" name="national_code" id="national_code" value="{national_code_value}" />
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="gender">{gender}</label>
+          <select name="gender" id="gender" dir="rtl">
+            <option {maleselected} value="1">{male}</option>
+            <option {femaleselected} value="0">{female}</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="username">{Username_Placeholder}</label>
+          <input type="text" autocomplete="off" dir="ltr" name="username" id="username" value="{username_value}" required="" />
+        </fieldset>
+        <fieldset>
+          <label class="cu-auth-label" for="password">{Password_Placeholder}</label>
+          <input type="password" name="password" id="password" dir="ltr" autocomplete="off" maxlength="25" data-validation-pattern-message="{Password_Validation}" value="{password_value}" required="" />
+        </fieldset>
+      </div>
+      <fieldset style="margin-top:8px;">
+        <label class="cu-auth-label" for="repassword">{rePassword_Placeholder}</label>
+        <input type="password" name="repassword" id="repassword" dir="ltr" autocomplete="off" data-validation-matches-match="password" data-validation-matches-message="{Match_Validation}" value="{repassword_value}" />
+      </fieldset>
+      <input type="hidden" autocomplete="off" name="espritaction" id="espritaction" value="signup" />
+      <div class="es-form-group es-row" style="margin:14px 0;">{captchahtml}</div>
+      <button type="submit" class="cu-auth-submit">{signup_btn}</button>
+    </form>
+
+    <div class="cu-auth-page-switch-row">
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="recoveryform" />
+        <button type="submit" id="es-recover-pass" class="cu-auth-secondary-btn">{Recover_Password}</button>
+      </form>
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="login" />
+        <button type="submit" id="es-login-user" class="cu-auth-secondary-btn">{signin}</button>
+      </form>
+    </div>
+  </div>
+</div>

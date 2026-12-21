@@ -1,0 +1,38 @@
+<div class="cu-auth-page-wrap">
+  <div class="cu-auth-page-card">
+    <div class="cu-auth-page-hero">
+      <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی آموزش" />
+      <div>
+        <h1 class="cu-auth-page-title">{Recover_Password_Title}</h1>
+        <p class="cu-auth-page-sub">{Recover_Password_msg}</p>
+      </div>
+    </div>
+
+    <div data-cu-server-msg style="color:#b91c1c; font-size:12.5px; font-weight:700; margin-bottom:10px;">{error_msg}</div>
+
+    <form action="" method="post">
+      <fieldset class="es-form-group">
+        <label class="cu-auth-label" for="username_mail_mobile">{username_mail_mobile_Placeholder}</label>
+        <input autocomplete="off" dir="ltr" name="username_mail_mobile" id="username_mail_mobile" placeholder="{username_mail_mobile_Placeholder}" class="es-form-control" required="" />
+      </fieldset>
+      <fieldset class="es-form-group">
+        <label class="cu-auth-label" for="username_username">{username}</label>
+        <input autocomplete="off" dir="ltr" name="username_username" id="username_username" placeholder="{username}" class="es-form-control" required="" />
+      </fieldset>
+      <div class="es-form-group es-row" style="margin:14px 0;">{captchahtml}</div>
+      <input type="hidden" autocomplete="off" name="espritaction" id="espritaction" value="recoveryformconfirmform" />
+      <button type="submit" class="cu-auth-submit">{Recover_Password_Btn}</button>
+    </form>
+
+    <div class="cu-auth-page-switch-row">
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="login" />
+        <button type="submit" id="es-recover-pass" class="cu-auth-secondary-btn">{signin}</button>
+      </form>
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="signupform" />
+        <button type="submit" id="es-signup-user" class="cu-auth-secondary-btn">{Sign_Up}</button>
+      </form>
+    </div>
+  </div>
+</div>

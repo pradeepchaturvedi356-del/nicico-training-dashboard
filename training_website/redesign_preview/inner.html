@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحه داخلی | امور آموزش و توسعه شایستگی مجتمع مس سرچشمه</title>
+  <link rel="shortcut icon" href="/uploads/42/2023/May/28/traoning_logo_1.png" />
+  <link rel="stylesheet" href="copper_home.css" />
+</head>
+<body class="cu-body">
+
+  <!-- ==================== هدر صفحات داخلی (هم‌سبک صفحه اصلی) ==================== -->
+  <div class="cu-hero-wrap">
+    <header class="cu-inner-sky">
+      <nav class="cu-nav">
+        <a href="index.html" class="cu-brand">
+          <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی امور آموزش" />
+          <div class="cu-brand-text">
+            <div class="cu-brand-title">مجتمع مس سرچشمه رفسنجان</div>
+            <div class="cu-brand-sub">امور آموزش و توسعه شایستگی</div>
+          </div>
+        </a>
+
+        <ul class="cu-nav-pill">
+          <li><a href="index.html" class="cu-nav-link" data-nav="home">صفحه اصلی</a></li>
+          <li>
+            <button type="button" class="cu-nav-link" data-nav="courses">دوره‌ها ▾</button>
+            <ul class="cu-dropdown-menu">
+              <li><a href="inner.html?nav=courses&p=calendar">تقویم آموزشی</a></li>
+              <li><a href="inner.html?nav=courses&p=all-courses">همه دوره‌ها</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-it">کامپیوتر، مجازی، زبان</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-elec">برق و ابزار دقیق</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-mining">معدن و کانه‌آرایی</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-chem">شیمی و متالورژی</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-ind">صنایع، مالی و اداری</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-hse">ایمنی و بهداشت</a></li>
+              <li><a href="inner.html?nav=courses&p=cat-mech">مکانیک و هیدرولیک</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="cu-nav-link" data-nav="services">خدمات آموزش ▾</button>
+            <ul class="cu-dropdown-menu">
+              <li><a href="inner.html?nav=services&p=retirees">طرح انتقال تجربیات بازنشستگان</a></li>
+              <li><a href="inner.html?nav=services&p=maharat">ثبت نام طرح هرخانه یک ماهر</a></li>
+              <li><a href="inner.html?nav=services&p=reading">آزمون کتابخوانی</a></li>
+              <li><a href="inner.html?nav=services&p=konkour">دوره‌های کنکور ویژه فرزندان</a></li>
+              <li><a href="inner.html?nav=services&p=vocational">درخواست دوره‌های فنی حرفه‌ای</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="cu-nav-link" data-nav="exam">ارزشیابی و آزمون ▾</button>
+            <ul class="cu-dropdown-menu">
+              <li><a href="inner.html?nav=exam&p=azmoon">منابع آزمون</a></li>
+              <li><a href="inner.html?nav=exam&p=survey">نظرسنجی دوره‌های خانواده</a></li>
+            </ul>
+          </li>
+          <li><a href="inner.html?nav=tech&p=tech" class="cu-nav-link" data-nav="tech">فناوری آموزشی</a></li>
+          <li><a href="offline.html" class="cu-nav-link" data-nav="offline">آموزش آفلاین</a></li>
+          <li><a href="inner.html?nav=about&p=about" class="cu-nav-link" data-nav="about">درباره ما</a></li>
+        </ul>
+
+        <div class="cu-nav-actions">
+          <a href="#contact" class="cu-cta-dark">
+            <span>ورود / ثبت‌نام</span>
+            <span class="cu-cta-arrow">←</span>
+          </a>
+          <button type="button" class="cu-mobile-toggle" aria-label="منو" onclick="document.getElementById('cuMobileDrawer').classList.toggle('is-open')">
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      <div id="cuMobileDrawer" class="cu-mobile-drawer">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="inner.html?nav=courses&p=all-courses">دوره‌های آموزشی</a>
+        <a href="inner.html?nav=courses&p=calendar">تقویم آموزشی</a>
+        <a href="inner.html?nav=exam&p=azmoon">ارزشیابی و آزمون</a>
+        <a href="inner.html?nav=tech&p=tech">فناوری آموزشی</a>
+        <a href="offline.html">آموزش آفلاین</a>
+        <a href="inner.html?nav=about&p=about">درباره ما</a>
+        <div style="margin-top: 10px;">
+          <a href="#contact" class="cu-cta-dark" style="display:flex; justify-content:center;">ورود / ثبت‌نام ←</a>
+        </div>
+      </div>
+
+      <div class="cu-inner-header-content">
+        <div class="cu-breadcrumb">
+          <a href="index.html" style="font-weight:700; color:var(--cu-copper-700);">صفحه اصلی</a>
+          <span>/</span>
+          <span id="cuInnerCrumbParent" style="color:var(--cu-muted); display:none;"></span>
+          <span id="cuInnerCrumbSep" style="display:none;">/</span>
+          <span id="cuInnerCrumb">صفحه داخلی</span>
+        </div>
+        <h1 id="cuInnerTitle" class="cu-inner-title">امور آموزش و توسعه شایستگی</h1>
+        <p id="cuInnerSubtitle" style="margin:8px 0 0; font-size:13.5px; color:#3f3f46; max-width:680px;">
+          امور آموزش و توسعه شایستگی مجتمع مس سرچشمه رفسنجان
+        </p>
+      </div>
+    </header>
+  </div>
+
+  <!-- ==================== بدنه اصلی صفحه داخلی ==================== -->
+  <main class="cu-inner-main">
+    <div class="cu-container cu-inner-grid">
+      <article class="cu-inner-card">
+        <div id="cuDeptBanner" class="cu-dept-banner" style="display:none;">
+          <img id="cuDeptBannerImg" src="" alt="" />
+          <span id="cuDeptBannerBadge" style="font-size:11px; font-weight:700; background:rgba(255,255,255,0.22); padding:4px 12px; border-radius:999px;">گروه آموزشی</span>
+          <h2 id="cuDeptBannerTitle" style="margin:10px 0 4px; font-size:21px; font-weight:800;"></h2>
+          <p id="cuDeptBannerDesc" style="margin:0; font-size:12.5px; opacity:0.9;"></p>
+        </div>
+
+        <span id="cuInnerBadge" class="cu-pill-copper">امور آموزش و توسعه شایستگی</span>
+        <h2 id="cuInnerHeading" style="margin:14px 0 12px; font-size:22px; font-weight:800;">معرفی بخش</h2>
+        <p id="cuInnerBody" style="font-size:14px; color:#3f3f46; line-height:1.95; margin:0;"></p>
+
+        <div id="cuInnerCourses" class="cu-inner-courses"></div>
+      </article>
+
+      <aside style="display:flex; flex-direction:column; gap:16px;">
+        <div class="cu-glass-card" style="padding:20px;">
+          <div style="font-size:13.5px; font-weight:800; margin-bottom:12px; color:var(--cu-copper-700);">گروه‌های آموزشی</div>
+          <div id="cuDeptSidebar" class="cu-quick-list">
+            <a href="inner.html?nav=courses&p=all-courses" class="cu-quick-item" data-p="all-courses"><span>همه دوره‌ها</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-it" class="cu-quick-item" data-p="cat-it"><span>کامپیوتر، مجازی و زبان</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-hse" class="cu-quick-item" data-p="cat-hse"><span>ایمنی و بهداشت</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-ind" class="cu-quick-item" data-p="cat-ind"><span>صنایع، مالی و اداری</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-chem" class="cu-quick-item" data-p="cat-chem"><span>شیمی و متالورژی</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-mining" class="cu-quick-item" data-p="cat-mining"><span>معدن و کانه‌آرایی</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-elec" class="cu-quick-item" data-p="cat-elec"><span>برق و ابزار دقیق</span><span class="cu-quick-tag">←</span></a>
+            <a href="inner.html?nav=courses&p=cat-mech" class="cu-quick-item" data-p="cat-mech"><span>مکانیک و هیدرولیک</span><span class="cu-quick-tag">←</span></a>
+          </div>
+        </div>
+
+        <div class="cu-glass-copper" style="padding:22px;">
+          <div style="font-size:13px; font-weight:800;">پشتیبانی فراگیران</div>
+          <p style="font-size:12px; color:var(--cu-copper-100); margin:8px 0 14px; line-height:1.7;">
+            برای دریافت راهنمایی درباره ثبت‌نام دوره‌ها با کارشناسان امور آموزش و توسعه شایستگی در تماس باشید.
+          </p>
+          <a href="#contact" style="display:inline-flex; background:#ffffff; color:var(--cu-copper-700); font-size:12px; font-weight:800; padding:8px 16px; border-radius:999px;">
+            ارسال پیام ←
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== فوتر هماهنگ با صفحه اصلی ==================== -->
+  <footer id="contact" class="cu-footer-atmosphere">
+    <div class="cu-container">
+      <div class="cu-footer-panel" style="margin-top:0;">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگو" style="width:42px; height:42px; border-radius:50%; background:#ffffff; padding:3px; object-fit:contain;" />
+              <div>
+                <div style="font-weight:800; font-size:14px;">امور آموزش و توسعه شایستگی</div>
+                <div style="font-size:12px; opacity:0.85;">مجتمع مس سرچشمه رفسنجان</div>
+              </div>
+            </div>
+            <ul style="list-style:none; padding:0; margin:18px 0 0; display:flex; flex-direction:column; gap:8px; font-size:12.5px; opacity:0.95;">
+              <li><strong>آدرس:</strong> کرمان، رفسنجان، شهر مس، انتهای بلوار آموزش، امور آموزش و توسعه شایستگی</li>
+              <li><strong>ایمیل:</strong> training@nicico.com</li>
+              <li><strong>تلفن تماس:</strong> ۰۳۴۳۴۳۰۵۷۰۱ - ۰۳۴۳۴۳۰۵۷۰۳</li>
+              <li><strong>فکس:</strong> ۰۳۴۳۴۳۰۵۷۰۲</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cu-contact-card">
+          <div style="font-size:14.5px; font-weight:800; margin-bottom:14px;">ارسال پیام مستقیم به واحد آموزش</div>
+          <form onsubmit="event.preventDefault();" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="cu-contact-row">
+              <input type="text" required placeholder="نام و نام خانوادگی" class="cu-input" />
+              <input type="email" required placeholder="ایمیل" class="cu-input" />
+            </div>
+            <textarea rows="3" required placeholder="پیام خود را بنویسید..." class="cu-input"></textarea>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="cu-cta-dark" style="border:none; cursor:pointer;">ارسال پیام ←</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="cu-footer-bottom">
+        <div>© ۱۴۰۵ امور آموزش و توسعه شایستگی مجتمع مس سرچشمه رفسنجان</div>
+        <div class="cu-footer-links">
+          <a href="index.html">صفحه اصلی</a>
+          <a href="inner.html?nav=courses&p=all-courses">دوره‌های آموزشی</a>
+          <a href="inner.html?nav=about&p=about">درباره ما</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const catalog = [
+      { cat: "cat-chem", catName: "شیمی و متالورژی", title: "خوردگی", badge: "پرمخاطب", meta: "۲۴ ساعت • ۲۵ نظر", img: "assets/course-17-corrosion.jpg" },
+      { cat: "cat-chem", catName: "شیمی و متالورژی", title: "تصفیه آب‌های صنعتی", badge: "رایگان", meta: "۱۶ ساعت • فرآیندی", img: "assets/course-16-water-treatment.jpg" },
+      { cat: "cat-elec", catName: "برق و ابزار دقیق", title: "آموزش PLC پیشرفته", badge: "تخصصی", meta: "۳۲ ساعت • ویژه پرسنل", img: "assets/course-05-plc-advanced.jpg" },
+      { cat: "cat-elec", catName: "برق و ابزار دقیق", title: "آموزش PLC مقدماتی", badge: "رایگان", meta: "۲۴ ساعت • جدید", img: "assets/course-06-plc-basic.jpg" },
+      { cat: "cat-elec", catName: "برق و ابزار دقیق", title: "حفاظت از موتورهای الکتریکی", badge: "رایگان", meta: "۱۶ ساعت • فنی", img: "assets/course-04-motor-protection.jpg" },
+      { cat: "cat-elec", catName: "برق و ابزار دقیق", title: "نقشه‌خوانی برق", badge: "رایگان", meta: "۱۲ ساعت • کاربردی", img: "assets/course-08-electrical-schematic.jpg" },
+      { cat: "cat-mining", catName: "معدن و کانه‌آرایی", title: "اپراتوری کامیون‌های معدنی", badge: "کاربردی", meta: "۴۰ ساعت • عملیاتی", img: "assets/course-10-mining-truck.jpg" },
+      { cat: "cat-hse", catName: "ایمنی و بهداشت", title: "ایمنی کار در ارتفاع", badge: "الزامی HSE", meta: "۸ ساعت • ایمنی", img: "assets/course-12-height-safety.jpg" },
+      { cat: "cat-hse", catName: "ایمنی و بهداشت", title: "ایمنی عمومی پیمانکاران", badge: "رایگان", meta: "۱۴ ساعت • ایمنی", img: "assets/course-09-contractor-safety.jpg" },
+      { cat: "cat-it", catName: "کامپیوتر، مجازی و زبان", title: "دوره امنیتی Network+", badge: "رایگان", meta: "۲۰ ساعت • فناوری اطلاعات", img: "assets/course-07-network-security.jpg" },
+      { cat: "cat-it", catName: "کامپیوتر، مجازی و زبان", title: "استفاده از کامپیوتر و مدیریت فایل‌ها", badge: "رایگان", meta: "۱۲ ساعت • جدید", img: "assets/course-01-computer-files.jpg" },
+      { cat: "cat-it", catName: "کامپیوتر، مجازی و زبان", title: "مفاهیم پایه فناوری اطلاعات", badge: "رایگان", meta: "۱۰ ساعت • جدید", img: "assets/course-02-it-fundamentals.jpg" },
+      { cat: "cat-ind", catName: "صنایع، مالی و اداری", title: "مدیریت کالا", badge: "رایگان", meta: "۱۶ ساعت • جدید", img: "assets/course-03-inventory-mgmt.jpg" },
+      { cat: "cat-ind", catName: "صنایع، مالی و اداری", title: "حل مساله و تصمیم‌گیری", badge: "رایگان", meta: "۱۲ ساعت • مهارت نرم", img: "assets/course-15-problem-solving.jpg" },
+      { cat: "cat-mech", catName: "مکانیک و هیدرولیک", title: "روانکاری", badge: "رایگان", meta: "۱۶ ساعت • جدید", img: "assets/course-13-lubrication.jpg" },
+      { cat: "cat-mech", catName: "مکانیک و هیدرولیک", title: "اصول اولیه جوشکاری", badge: "رایگان", meta: "۲۴ ساعت • کارگاهی", img: "assets/course-14-welding.jpg" }
+    ];
+
+    const pages = {
+      "cat-it": { parent: "گروه‌های آموزشی", title: "کامپیوتر، مجازی و زبان", badge: "گروه تخصصی", img: "assets/dept-it.jpg", body: "دوره‌های مهارت‌های فناوری اطلاعات، شبکه، امنیت اطلاعات، آموزش الکترونیکی و زبان‌های تخصصی ویژه همکاران و فراگیران." },
+      "cat-hse": { parent: "گروه‌های آموزشی", title: "ایمنی و بهداشت", badge: "گروه تخصصی", img: "assets/dept-hse.jpg", body: "دوره‌های ایمنی عمومی پیمانکاران، ایمنی کار در ارتفاع، حفاظت فردی و استانداردهای HSE مجتمع مس سرچشمه." },
+      "cat-ind": { parent: "گروه‌های آموزشی", title: "صنایع، مالی و اداری", badge: "گروه تخصصی", img: "assets/dept-ind.jpg", body: "دوره‌های مدیریت کالا، مهندسی صنایع، فرآیندهای مالی، اداری و مهارت‌های نرم سازمانی." },
+      "cat-chem": { parent: "گروه‌های آموزشی", title: "شیمی و متالورژی", badge: "گروه تخصصی", img: "assets/dept-chem.jpg", body: "دوره‌های تخصصی فرآوری مس، کنترل خوردگی تجهیزات صنعتی، تصفیه آب‌های صنعتی و آزمایشگاه." },
+      "cat-mining": { parent: "گروه‌های آموزشی", title: "معدن و کانه‌آرایی", badge: "گروه محوری مجتمع", img: "assets/dept-mining.jpg", body: "دوره‌های تخصصی استخراج معادن روباز، اپراتوری ماشین‌آلات و کامیون‌های معدنی و فرآوری کانه‌آرایی." },
+      "cat-elec": { parent: "گروه‌های آموزشی", title: "برق و ابزار دقیق", badge: "گروه تخصصی", img: "assets/dept-elec.jpg", body: "دوره‌های PLC مقدماتی و پیشرفته، نقشه‌خوانی برق صنعتی، اتوماسیون و حفاظت الکتروموتورها." },
+      "cat-mech": { parent: "گروه‌های آموزشی", title: "مکانیک و هیدرولیک", badge: "گروه تخصصی", img: "assets/dept-mech.jpg", body: "دوره‌های روانکاری صنعتی، هیدرولیک و پنوماتیک، جوشکاری و نگهداری و تعمیرات تجهیزات مکانیکی." },
+      "calendar": { parent: "دوره‌ها", title: "تقویم آموزشی", badge: "برنامه‌ریزی", img: "/uploads/42/2022/Dec/13/sarcheshmeh_1.jpg", body: "برنامه زمان‌بندی برگزاری دوره‌های تخصصی فنی، ایمنی و مدیریتی مجتمع مس سرچشمه در گروه‌های هفت‌گانه." },
+      "all-courses": { parent: "دوره‌ها", title: "همه دوره‌های آموزشی", badge: "کاتالوگ کامل", img: "/uploads/42/2022/Dec/13/sarcheshmeh_1.jpg", body: "فهرست کامل دوره‌های آموزشی در ۷ گروه تخصصی امور آموزش و توسعه شایستگی." },
+      "tech": { title: "فناوری آموزشی", badge: "نوآوری آموزشی", body: "معرفی پروژه‌های واقعیت مجازی (VR)، شبیه‌سازهای آموزشی، مدیریت دانش و ابزارهای نوین یادگیری در امور آموزش و توسعه شایستگی." },
+      "conf": { title: "کنفرانس ملی و بین‌المللی یادگیری الکترونیکی", badge: "رویداد علمی", body: "اطلاعات محورها، شورای سیاست‌گذاری، تاریخ‌های مهم و ثبت‌نام کنفرانس یادگیری و یاددهی الکترونیکی مجتمع مس سرچشمه." },
+      "about": { title: "درباره ما", badge: "معرفی واحد", body: "امور آموزش و توسعه شایستگی مجتمع مس سرچشمه رفسنجان متولی طراحی، اجرا و ارزشیابی برنامه‌های توانمندسازی نیروی انسانی در صنعت مس است." },
+      "azmoon": { title: "منابع آزمون", badge: "ارزشیابی و آزمون", body: "مجموعه منابع و راهنمای آزمون‌های تخصصی و استخدامی مجتمع مس سرچشمه رفسنجان." }
+    };
+
+    const p = new URLSearchParams(window.location.search).get("p") || "about";
+    const info = pages[p] || { title: "صفحه آموزشی", badge: "امور آموزش و توسعه شایستگی", body: "محتوای پویای این بخش از پایگاه داده Esprit CMS بارگذاری خواهد شد." };
+
+    document.getElementById("cuInnerCrumb").textContent = info.title;
+    document.getElementById("cuInnerTitle").textContent = info.title;
+    document.getElementById("cuInnerSubtitle").textContent = info.body;
+    document.getElementById("cuInnerBadge").textContent = info.badge;
+    document.getElementById("cuInnerHeading").textContent = info.title;
+    document.getElementById("cuInnerBody").textContent = info.body;
+
+    if (info.parent) {
+      document.getElementById("cuInnerCrumbParent").textContent = info.parent;
+      document.getElementById("cuInnerCrumbParent").style.display = "inline";
+      document.getElementById("cuInnerCrumbSep").style.display = "inline";
+    }
+
+    if (info.img) {
+      document.getElementById("cuDeptBanner").style.display = "block";
+      document.getElementById("cuDeptBannerImg").src = info.img;
+      document.getElementById("cuDeptBannerImg").alt = info.title;
+      document.getElementById("cuDeptBannerBadge").textContent = info.badge;
+      document.getElementById("cuDeptBannerTitle").textContent = info.title;
+      document.getElementById("cuDeptBannerDesc").textContent = info.body;
+    }
+
+    // Highlight active department in sidebar
+    const activeSide = document.querySelector(`#cuDeptSidebar a[data-p="${p}"]`);
+    if (activeSide) activeSide.classList.add("is-active");
+
+    // Render matching courses on department, all-courses, or calendar views
+    const coursesWrap = document.getElementById("cuInnerCourses");
+    const matching = p.startsWith("cat-")
+      ? catalog.filter((c) => c.cat === p)
+      : (p === "all-courses" || p === "calendar")
+        ? catalog
+        : [];
+
+    if (matching.length > 0) {
+      const starSvg = '<svg class="cu-star-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 6.2 6.8.9-5 4.8 1.2 6.8L12 17.8l-5.9 3.3 1.2-6.8-5-4.8 6.8-.9z"/></svg>';
+      coursesWrap.innerHTML = matching.map((c) => `
+        <div class="cu-course-card">
+          <div class="cu-course-media">
+            <img src="${c.img}" alt="${c.title}" class="cu-course-thumb" />
+            <span class="cu-course-badge-float" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </span>
+          </div>
+          <div class="cu-course-body">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <h3 class="cu-course-title">${c.title}</h3>
+              <div class="cu-course-badges">
+                <span class="cu-pill-sky">${c.catName}</span>
+                <span class="cu-pill-soft">${c.badge}</span>
+              </div>
+              <div class="cu-rating-row" title="امتیاز دوره">
+                <span class="cu-stars" aria-hidden="true">${starSvg.repeat(5)}</span>
+                <span class="cu-rating-val">۵.۰</span>
+              </div>
+            </div>
+            <div class="cu-course-foot">
+              <span style="color:var(--cu-muted); font-size:11.5px; font-weight:700;">${c.meta}</span>
+              <a href="#contact" class="cu-enroll-btn" aria-label="ثبت‌نام در دوره ${c.title}">
+                <svg class="cu-enroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                <span class="cu-enroll-label">ثبت‌نام</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

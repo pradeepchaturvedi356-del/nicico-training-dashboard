@@ -37,7 +37,41 @@ DEFAULT_CAL_SEM1 = r"E:\hasanzadeh\training_nicico_copy\site\uploads\42\2026\Mar
 DEFAULT_CAL_SEM2 = r"E:\hasanzadeh\Claude\excel\تقویم_سایت_دوم_1405.xlsx"
 
 SITE_CAL_SEM1_URL = "/uploads/42/2026/Mar/17/تقویم نیمسال اول 1405.xlsx"
-SITE_CAL_SEM2_URL = "/uploads/42/2026/Dec/02/گزارش تقویم 1405 شش ماه اول 8مهر.xlsx"
+SITE_CAL_SEM2_URL = "/uploads/42/analytics_bundles/calendar_sem2_1405.xlsx"
+
+CREATOR_COL = "ایجاد کننده کلاس"
+SARCHESHMEH_CREATORS = (
+    "abasi_sah",
+    "abasinasab",
+    "anari_e",
+    "bagherpur_meysam",
+    "esmaeili_mar",
+    "ghalandari_l",
+    "ghanatalnoji_s",
+    "hajhasani_mo",
+    "hasankhani_m",
+    "kazeminejad",
+    "khademi_r",
+    "lotfi",
+    "mahmoudy_a",
+    "masoumi_mo",
+    "mehravar_s",
+    "mirzaee_me",
+    "mohamadi_mostafa",
+    "mohamadizadeh",
+    "poormohamadali_alire",
+    "pouladvand_m",
+    "pouraminaie_ab",
+    "pourbagheri_ha",
+    "pouryousof",
+    "raeisi_mey",
+    "salaki_zohreh",
+    "shahzadpoor",
+    "shaikhakbari",
+    "toraniyan_m",
+    "zeynadini_reza",
+)
+SARCHESHMEH_CREATOR_SET = frozenset(SARCHESHMEH_CREATORS)
 
 
 def _safe_float(v, digits=1):
@@ -112,6 +146,34 @@ def _filter_ytd(df, year, end_md):
 
 def _prepare_df(df, code_map, group_map):
     df = cc.decode_codes(df, code_map)
+    # محاسبه دقیق پرچم «کارکنان» مطابق منطق canonical در report_core.py (داشتن مجتمع، معاونت یا امور)
+    org_cols = [c for c in rc.ORG_COLUMNS if c in df.columns]
+    if org_cols:
+        has_org = pd.Series(False, index=df.index)
+        for oc in org_cols:
+            s_oc = df[oc]
+            valid_oc = s_oc.notna() & (~s_oc.astype(str).str.strip().isin(["", "nan", "None", "<NA>"]))
+            has_org = has_org | valid_oc
+        df["_emp"] = has_org.astype(int)
+    else:
+        df["_emp"] = 1
+
+    # محاسبه پرچم «ایجاد کنندگان» (حوزه سرچشمه / دیگر حوزه‌ها) بر اساس ستون ایجاد کننده کلاس
+    if CREATOR_COL in df.columns:
+        cr_norm = (
+            df[CREATOR_COL]
+            .astype(object)
+            .where(df[CREATOR_COL].notna(), "")
+            .astype(str)
+            .str.strip()
+            .str.lower()
+        )
+        df["_creator_scope"] = np.where(cr_norm.isin(SARCHESHMEH_CREATOR_SET), "sarcheshmeh", "other")
+        df["_creator_user"] = cr_norm
+    else:
+        df["_creator_scope"] = "sarcheshmeh"
+        df["_creator_user"] = ""
+
     df = rc.add_groups(df, group_map)
     for col in (rc.C_PRES, rc.C_ABS):
         if col in df.columns:
@@ -127,6 +189,18 @@ def _prepare_df(df, code_map, group_map):
         m_col = m_col.fillna(m_start)
     df["_month"] = m_col.fillna(0).astype(int)
 
+    # تاریخ جلسه نرمال‌شده (YYYY/MM/DD) با fallback به تاریخ شروع برای فیلتر بازه تاریخ جلسه
+    s_dt = _norm_date_series(df[rc.C_SESSION]) if rc.C_SESSION in df.columns else pd.Series("", index=df.index)
+    valid_s = s_dt.str.match(r"^\d{4}/\d{2}/\d{2}$")
+    s_dt = s_dt.where(valid_s, "")
+    if rc.C_START in df.columns:
+        st_dt = _norm_date_series(df[rc.C_START])
+        valid_st = st_dt.str.match(r"^\d{4}/\d{2}/\d{2}$")
+        s_dt = s_dt.where(s_dt != "", st_dt.where(valid_st, ""))
+    df["_sdate"] = s_dt
+
+    df = cc.apply_aliases(df)
+
     text_cols = (
         "گروه آموزشی", "معاونت", "امور", "واحد", "مجتمع", "روش آموزش",
         "وضعیت کلاس", "نوع استاد", "نوع تخصصی", rc.C_COURSE, rc.C_COURSE_TITLE,
@@ -134,11 +208,10 @@ def _prepare_df(df, code_map, group_map):
     )
     for col in text_cols:
         if col in df.columns:
-            df[col] = df[col].astype(str).replace({"nan": "", "None": "", "<NA>": ""}).str.strip()
+            # Categorical columns must be cast to object/str before replacing NaN with ""
+            df[col] = df[col].astype(object).where(df[col].notna(), "").astype(str).replace({"nan": "", "None": "", "<NA>": ""}).str.strip()
         else:
             df[col] = ""
-
-    df = cc.apply_aliases(df)
 
     return df
 
@@ -255,20 +328,166 @@ def _calc_top_courses(df, top_n=18):
 
 
 def _calc_evaluations(df):
-    def _pct(col):
-        if col not in df.columns or len(df) == 0:
-            return 0.0
-        s = df[col].astype(str)
-        done = s.str.contains("انجام شده", na=False).sum()
-        not_done = s.str.contains("انجام نشده", na=False).sum()
-        denom = done + not_done
-        return _safe_float((done / denom * 100.0) if denom > 0 else 0.0, 1)
-
-    return {
-        "reaction_pct": _pct("ارزیابی واکنشی"),
-        "learning_pct": _pct("ارزیابی یادگیری"),
-        "effectiveness_pct": _pct("اثربخشی"),
+    """درصد انجام ارزیابی‌ها در سطح کلاس یکتا (منطبق با report_core.evaluation_summary در داشبورد لوکال)."""
+    out = {
+        "reaction_pct": 0.0,
+        "learning_pct": 0.0,
+        "effectiveness_pct": 0.0,
+        "behavioral_pct": 0.0,
+        "results_pct": 0.0,
     }
+    if len(df) == 0:
+        return out
+    try:
+        es = rc.evaluation_summary(df)
+    except Exception:
+        return out
+    key_map = {
+        "ارزیابی واکنشی": "reaction_pct",
+        "ارزیابی یادگیری": "learning_pct",
+        "اثربخشی": "effectiveness_pct",
+        "ارزیابی رفتاری": "behavioral_pct",
+        "ارزیابی نتایج": "results_pct",
+    }
+    for _, r in es.iterrows():
+        k = key_map.get(str(r.get("ارزیابی", "")).strip())
+        if k:
+            v = r.get("درصد انجام", 0.0)
+            out[k] = 0.0 if pd.isna(v) else _safe_float(v, 1)
+    return out
+
+
+def _calc_teacher_types(df):
+    """تفکیک نوع استاد بر مبنای report_core.teacher_summary (کلاس‌های دارای استاد معتبر — منطبق با ۷۱٫۸٪ لوکال)."""
+    if len(df) == 0:
+        return []
+    try:
+        ts = rc.teacher_summary(df)
+    except Exception:
+        return _calc_grouped(df, "نوع استاد", top_n=5, empty_label="نامشخص")
+    if ts is None or len(ts) == 0 or "نوع استاد" not in ts.columns:
+        return _calc_grouped(df, "نوع استاد", top_n=5, empty_label="نامشخص")
+    agg = ts.groupby("نوع استاد", observed=True).agg(
+        classes=("کلاس", "sum"),
+        presence=("نفرساعت حضور", "sum"),
+        teachers=("استاد", "count"),
+    ).reset_index().sort_values("classes", ascending=False)
+    out = []
+    for _, r in agg.iterrows():
+        nm = str(r["نوع استاد"] or "").strip() or "نامشخص"
+        out.append({
+            "name": nm,
+            "presence": _safe_float(r["presence"], 1),
+            "absence": 0.0,
+            "attendance_pct": 0.0,
+            "classes": _safe_int(r["classes"]),
+            "learners": _safe_int(r["teachers"]),
+        })
+    return out
+
+
+def _calc_eval_matrix(df):
+    """ماتریس درصد انجام ارزیابی‌ها در سطح کلاس یکتا به تفکیک روش آموزش (منطبق با report_core.evaluation_summary)."""
+    if len(df) == 0 or "روش آموزش" not in df.columns:
+        return {"methods": [], "levels": [], "rows": []}
+    levels = [
+        ("ارزیابی واکنشی", "واکنشی"),
+        ("ارزیابی یادگیری", "یادگیری"),
+        ("اثربخشی", "اثربخشی"),
+    ]
+    avail = [(c, lbl) for c, lbl in levels if c in df.columns]
+    if not avail:
+        return {"methods": [], "levels": [], "rows": []}
+    tmp = df[df["روش آموزش"] != ""].copy()
+    top_methods = tmp.groupby("روش آموزش")[rc.C_PRES].sum().nlargest(6).index.tolist()
+    rows = []
+    for mt in top_methods:
+        sub = tmp[tmp["روش آموزش"] == mt]
+        vals = []
+        try:
+            es = rc.evaluation_summary(sub)
+            es_map = {str(r["ارزیابی"]).strip(): (None if pd.isna(r["درصد انجام"]) else _safe_float(r["درصد انجام"], 1)) for _, r in es.iterrows()}
+            for col, _ in avail:
+                vals.append(es_map.get(col))
+        except Exception:
+            vals = [None for _ in avail]
+        rows.append({"method": str(mt), "values": vals})
+    return {"methods": top_methods, "levels": [lbl for _, lbl in avail], "rows": rows}
+
+
+def _calc_score_dist(df):
+    """توزیع نمره‌های معتبر (۰ تا ۲۰) برای نمودار منحنی مساحت."""
+    labels = ["۰ تا ۴", "۴ تا ۸", "۸ تا ۱۰", "۱۰ تا ۱۲", "۱۲ تا ۱۴", "۱۴ تا ۱۶", "۱۶ تا ۱۸", "۱۸ تا ۲۰"]
+    edges = [0, 4, 8, 10, 12, 14, 16, 18, 20.001]
+    if len(df) == 0 or "نمره" not in df.columns:
+        return {"labels": labels, "counts": [0] * len(labels), "mean": 0.0, "total": 0}
+    sc = pd.to_numeric(df["نمره"], errors="coerce")
+    sc = sc[(sc > 0) & (sc <= 20)]
+    if len(sc) == 0:
+        return {"labels": labels, "counts": [0] * len(labels), "mean": 0.0, "total": 0}
+    hist, _ = np.histogram(sc.to_numpy(), bins=edges)
+    return {
+        "labels": labels,
+        "counts": [int(x) for x in hist],
+        "mean": _safe_float(float(sc.mean()), 2),
+        "total": int(len(sc)),
+    }
+
+
+def _calc_teacher_details(df, top_n=12):
+    """جزئیات اساتید برتر شامل نوع استاد (داخلی/بیرونی) برای نمودار آبنباتی و ماتریس حرارتی."""
+    if len(df) == 0 or "استاد" not in df.columns:
+        return []
+    tmp = df[(df["استاد"] != "") & (~df["استاد"].str.contains("اعزام", na=False))].copy()
+    if len(tmp) == 0:
+        return []
+    agg = tmp.groupby("استاد", observed=True).agg(
+        presence=(rc.C_PRES, "sum"),
+        absence=(rc.C_ABS, "sum"),
+        classes=(rc.C_CLASS, lambda s: s.replace("", np.nan).dropna().nunique()),
+        learners=(rc.C_NID, lambda s: s.dropna().astype(str).str.strip().replace("", np.nan).dropna().nunique()) if rc.C_NID in tmp.columns else (rc.C_PRES, "count"),
+        teacher_type=("نوع استاد", lambda s: s.replace("", np.nan).dropna().mode().iloc[0] if len(s.replace("", np.nan).dropna()) else "نامشخص"),
+    ).reset_index()
+    agg = agg.sort_values("presence", ascending=False).head(top_n)
+    out = []
+    for _, r in agg.iterrows():
+        p, a = float(r["presence"]), float(r["absence"])
+        t = p + a
+        cls_n = max(1, _safe_int(r["classes"]))
+        out.append({
+            "name": str(r["استاد"]),
+            "presence": _safe_float(p, 1),
+            "absence": _safe_float(a, 1),
+            "attendance_pct": _safe_float((p / t * 100.0) if t > 0 else 0.0, 1),
+            "classes": _safe_int(r["classes"]),
+            "learners": _safe_int(r["learners"]),
+            "hours_per_class": _safe_float(p / cls_n, 1),
+            "teacher_type": str(r["teacher_type"] or "نامشخص"),
+        })
+    return out
+
+
+def _calc_lead_time(raw_df):
+    """زمان ایجاد کلاس نسبت به شروع/پایان (سطح کلاس، بدون داده فردی)."""
+    if len(raw_df) == 0 or rc.C_CREATED not in raw_df.columns or rc.C_START not in raw_df.columns:
+        return []
+    cols = [c for c in (rc.C_CLASS, rc.C_CREATED, rc.C_START, rc.C_END) if c in raw_df.columns]
+    cls_df = raw_df[cols].drop_duplicates(rc.C_CLASS).copy()
+    cr = _norm_date_series(cls_df[rc.C_CREATED])
+    st = _norm_date_series(cls_df[rc.C_START])
+    en = _norm_date_series(cls_df[rc.C_END]) if rc.C_END in cls_df.columns else st
+    valid = cr.str.match(r"^\d{4}/\d{2}/\d{2}$") & st.str.match(r"^\d{4}/\d{2}/\d{2}$")
+    cr, st, en = cr[valid], st[valid], en[valid]
+    if len(cr) == 0:
+        return []
+    before = int((cr < st).sum())
+    during = int(((cr >= st) & (cr <= en)).sum())
+    after = int((cr > en).sum())
+    return [
+        {"name": "ایجاد قبل از شروع کلاس", "classes": before},
+        {"name": "ایجاد حین برگزاری", "classes": during},
+        {"name": "ثبت پس از پایان کلاس", "classes": after},
+    ]
 
 
 def _calc_quality(df):
@@ -289,16 +508,16 @@ def _calc_quality(df):
 
 def _calc_cube(df, org_col):
     if len(df) == 0:
-        return {"org_label": org_col, "groups": [], "orgs": [], "methods": [], "rows": []}
-    tmp = df[["_month", "گروه آموزشی", org_col, "روش آموزش", rc.C_PRES, rc.C_ABS, rc.C_CLASS]].copy()
+        return {"org_label": org_col, "groups": [], "orgs": [], "audience": ["non", "emp"], "rows": []}
+    tmp = df[["_month", "گروه آموزشی", org_col, "_emp", rc.C_PRES, rc.C_ABS, rc.C_CLASS]].copy()
     tmp["گروه آموزشی"] = tmp["گروه آموزشی"].replace("", "سایر")
-    tmp[org_col] = tmp[org_col].replace("", "سایر / ثبت‌نشده")
-    tmp["روش آموزش"] = tmp["روش آموزش"].replace("", "نامشخص")
+    tmp[org_col] = tmp[org_col].replace("", "سایر / غیرکارکنان")
+    tmp["_emp"] = tmp["_emp"].fillna(0).astype(int)
 
     top_orgs = tmp.groupby(org_col)[rc.C_PRES].sum().nlargest(25).index
     tmp.loc[~tmp[org_col].isin(top_orgs), org_col] = "سایر واحدها"
 
-    agg = tmp.groupby(["_month", "گروه آموزشی", org_col, "روش آموزش"], observed=True).agg(
+    agg = tmp.groupby(["_month", "گروه آموزشی", org_col, "_emp"], observed=True).agg(
         presence=(rc.C_PRES, "sum"),
         absence=(rc.C_ABS, "sum"),
         classes=(rc.C_CLASS, lambda s: s.replace("", np.nan).dropna().nunique()),
@@ -307,10 +526,8 @@ def _calc_cube(df, org_col):
 
     groups = sorted(agg["گروه آموزشی"].unique().tolist())
     orgs = sorted(agg[org_col].unique().tolist())
-    methods = sorted(agg["روش آموزش"].unique().tolist())
     g_map = {v: i for i, v in enumerate(groups)}
     o_map = {v: i for i, v in enumerate(orgs)}
-    m_map = {v: i for i, v in enumerate(methods)}
 
     rows = []
     for _, r in agg.iterrows():
@@ -318,13 +535,108 @@ def _calc_cube(df, org_col):
             int(r["_month"]),
             g_map[r["گروه آموزشی"]],
             o_map[r[org_col]],
-            m_map[r["روش آموزش"]],
+            int(r["_emp"]),  # 1 = فقط کارکنان، 0 = فقط غیرکارکنان
             _safe_float(r["presence"], 1),
             _safe_float(r["absence"], 1),
             int(r["classes"]),
             int(r["cnt"]),
         ])
-    return {"org_label": org_col, "groups": groups, "orgs": orgs, "methods": methods, "rows": rows}
+    return {"org_label": org_col, "groups": groups, "orgs": orgs, "audience": ["non", "emp"], "rows": rows}
+
+
+def _calc_daily_cube(df, org_col, cube):
+    """مکعب روزانه بر مبنای تاریخ جلسه (فقط ردیف‌های فعال با حضور/غیبت > ۰) + بازه زمانی هر کلاس برای شمارش دقیق کلاس‌های یکتا."""
+    if len(df) == 0 or "_sdate" not in df.columns or not cube or not cube.get("groups"):
+        return {"basis": "تاریخ جلسه", "min": "", "max": "", "dates": [], "rows": [], "cls": []}
+    act = ((df[rc.C_PRES] + df[rc.C_ABS]) > 0) & (df["_sdate"] != "")
+    sub = df.loc[act, ["_sdate", "گروه آموزشی", org_col, "_emp", rc.C_CLASS, rc.C_PRES, rc.C_ABS]].copy()
+    if len(sub) == 0:
+        return {"basis": "تاریخ جلسه", "min": "", "max": "", "dates": [], "rows": [], "cls": []}
+
+    sub["گروه آموزشی"] = sub["گروه آموزشی"].replace("", "سایر")
+    sub[org_col] = sub[org_col].replace("", "سایر / غیرکارکنان")
+    sub["_emp"] = sub["_emp"].fillna(0).astype(int)
+
+    orgs_list = cube["orgs"]
+    groups_list = cube["groups"]
+    orgs_set = set(orgs_list)
+    fallback_org = "سایر واحدها" if "سایر واحدها" in orgs_set else orgs_list[-1]
+    sub.loc[~sub[org_col].isin(orgs_set), org_col] = fallback_org
+
+    dates = sorted(sub["_sdate"].unique().tolist())
+    d_map = {v: i for i, v in enumerate(dates)}
+    g_map = {v: i for i, v in enumerate(groups_list)}
+    o_map = {v: i for i, v in enumerate(orgs_list)}
+
+    agg = sub.groupby(["_sdate", "گروه آموزشی", org_col, "_emp"], observed=True).agg(
+        presence=(rc.C_PRES, "sum"),
+        absence=(rc.C_ABS, "sum"),
+    ).reset_index()
+
+    rows = []
+    for _, r in agg.iterrows():
+        gi = g_map.get(r["گروه آموزشی"])
+        oi = o_map.get(r[org_col])
+        if gi is None or oi is None:
+            continue
+        rows.append([
+            int(d_map[r["_sdate"]]),
+            int(gi),
+            int(oi),
+            int(r["_emp"]),
+            _safe_float(r["presence"], 1),
+            _safe_float(r["absence"], 1),
+        ])
+
+    # بازه زمانی هر کلاس یکتا با bitmask معاونت و شرکت‌کنندگان (بدون شمارش تکراری کلاس‌های چندروزه!)
+    sub["_di"] = sub["_sdate"].map(d_map)
+    sub["_oi"] = sub[org_col].map(o_map)
+    sub_cls = sub[sub[rc.C_CLASS] != ""]
+    cls_rows = []
+    for _, cg in sub_cls.groupby(rc.C_CLASS, observed=True):
+        gi = g_map.get(cg["گروه آموزشی"].iloc[0])
+        if gi is None:
+            continue
+        om = 0
+        for oi in cg["_oi"].unique():
+            if pd.notna(oi) and int(oi) < 30:
+                om |= (1 << int(oi))
+        em = 0
+        for ev in cg["_emp"].unique():
+            if pd.notna(ev):
+                em |= (1 << int(ev))
+        cls_rows.append([int(cg["_di"].min()), int(cg["_di"].max()), int(gi), int(om), int(em)])
+
+    return {
+        "basis": "تاریخ جلسه",
+        "min": dates[0],
+        "max": dates[-1],
+        "dates": dates,
+        "rows": rows,
+        "cls": cls_rows,
+    }
+
+
+def _calc_audience_summaries(df):
+    """آمار دقیق (فراگیر یکتا، دوره، نمره، ارزیابی، میکس روش) برای فیلتر شرکت‌کنندگان (کارکنان / غیرکارکنان)."""
+    out = {}
+    if "_emp" not in df.columns:
+        return out
+    for key, val in (("emp", 1), ("non", 0)):
+        sub = df[df["_emp"] == val]
+        out[key] = {
+            "kpis": _calc_kpis(sub),
+            "evaluations": _calc_evaluations(sub),
+            "eval_matrix": _calc_eval_matrix(sub),
+            "score_dist": _calc_score_dist(sub),
+            "mix": {
+                "methods": _calc_grouped(sub, "روش آموزش", top_n=10, empty_label="نامشخص"),
+                "class_status": _calc_grouped(sub, "وضعیت کلاس", top_n=10, empty_label="نامشخص"),
+                "teacher_types": _calc_teacher_types(sub),
+            },
+            "top_courses": _calc_top_courses(sub, top_n=15),
+        }
+    return out
 
 
 def _serialize_calendar_scope(res, label, file_url=""):
@@ -401,6 +713,8 @@ def _serialize_calendar_scope(res, label, file_url=""):
         "label": label,
         "file_url": file_url,
         "level": res["level"],
+        "cutoff": res.get("cutoff", ""),
+        "sem_bounds": list(res.get("sem_bounds", ())),
         "kpis": {
             "planned": _safe_int(k["planned"]),
             "due": _safe_int(k["due"]),
@@ -412,11 +726,27 @@ def _serialize_calendar_scope(res, label, file_url=""):
             "not_held": _safe_int(c.get(calc.OUT_NOT_HELD, 0)),
             "missing": _safe_int(c.get(calc.OUT_MISSING, 0)),
             "not_due": _safe_int(c.get(calc.OUT_NOT_DUE, 0)),
+            "off_time": _safe_int(k.get("off_time", 0)),
             "with_learner": _safe_int(k["with_learner"]),
             "pct_learner": _safe_float(k["pct_learner"], 1),
             "scope_classes": _safe_int(k["scope_classes"]),
             "out_classes": _safe_int(k["out_classes"]),
             "pct_out_classes": _safe_float(k["pct_out_classes"], 1),
+            "scope_courses": _safe_int(k.get("scope_courses", 0)),
+            "out_courses": _safe_int(k.get("out_courses", 0)),
+            "pct_out_courses": _safe_float(k.get("pct_out_courses", 0.0), 1),
+            "out_with_course_in_cal": _safe_int(k.get("out_with_course_in_cal", 0)),
+            # فیلدهای جدید بازطراحی تقویم (compare_semester در calendar_core.py)
+            "has_created": bool(k.get("has_created", False)),
+            "sem_total_classes": _safe_int(k.get("sem_total_classes", 0)),
+            "sem_cal_classes": _safe_int(k.get("sem_cal_classes", 0)),
+            "cal_matched_total": _safe_int(k.get("cal_matched_total", 0)),
+            "cal_matched_executed": _safe_int(k.get("cal_matched_executed", 0)),
+            "cal_strict_realized": _safe_int(k.get("cal_strict_realized", k["realized"])),
+            "cal_strict_due": _safe_int(k.get("cal_strict_due", k["due"])),
+            "cal_strict_pct": _safe_float(k.get("cal_strict_pct", k["pct"]), 1),
+            "cal_strict_found": _safe_int(k.get("cal_strict_found", 0)),
+            "cal_file_coverage_pct": _safe_float(k.get("cal_file_coverage_pct", 0.0), 1),
         },
         "monthly": monthly_rows,
         "by_group": by_group,
@@ -434,37 +764,116 @@ def _load_calendar_df(path, active_year, group_map):
     return calc.prepare_calendar(raw, g["code"], g["name"], g["date"], default_year=active_year, mapping=group_map)
 
 
-def _build_calendar_package(raw_active_df, active_year, cutoff_date, group_map, sem1_path, sem2_path):
-    """ساخت بسته کامل تحقق تقویم دوفصلی + نمایه فشرده کلاس‌ها برای تطبیق زنده اکسل تقویم در مرورگر."""
-    cal1 = _load_calendar_df(sem1_path, active_year, group_map)
-    cal2 = _load_calendar_df(sem2_path, active_year, group_map)
-    if cal1 is None and cal2 is None:
-        return None, set(), set()
-
-    main_cls = calc.main_classes(raw_active_df, rc.KIND_PARTICIPANTS, group_map)
-
+def _compute_calendar_scopes(main_cls, cal1, cal2, active_year, cutoff_date):
+    """محاسبه scopes و semester_analysis برای یک برش main_cls (همه / فقط کارکنان / فقط غیرکارکنان)."""
     scopes = {}
+    semester_analysis = {}
     frames = []
     sem1_codes, sem2_codes = set(), set()
     if cal1 is not None and len(cal1):
         frames.append(cal1)
         sem1_codes = set(cal1["code"].dropna().astype(str))
-        res1 = calc.compare(cal1, main_cls, cutoff=cutoff_date)
+        sem1_start, sem1_end, _ = calc.semester_bounds(active_year, 1)
+        eff1 = min(cutoff_date, sem1_end) if cutoff_date else sem1_end
+        res1 = calc.compare_semester(cal1, main_cls, active_year, 1, cutoff=eff1)
+        res1["cutoff"] = eff1
         scopes["sem1"] = _serialize_calendar_scope(res1, f"نیم‌سال اول {active_year}", SITE_CAL_SEM1_URL)
+        try:
+            ov1 = calc.semester_overview(main_cls, active_year, 1)
+            semester_analysis["sem1"] = _serialize_semester_overview(ov1, res1["kpis"])
+        except Exception as _e:
+            print(f"  WARN sem1 overview: {_e}")
     if cal2 is not None and len(cal2):
         frames.append(cal2)
         sem2_codes = set(cal2["code"].dropna().astype(str))
-        res2 = calc.compare(cal2, main_cls, cutoff=cutoff_date)
+        sem2_start, sem2_end, _ = calc.semester_bounds(active_year, 2)
+        eff2 = min(cutoff_date, sem2_end) if cutoff_date else sem2_end
+        res2 = calc.compare_semester(cal2, main_cls, active_year, 2, cutoff=eff2)
+        res2["cutoff"] = eff2
         scopes["sem2"] = _serialize_calendar_scope(res2, f"نیم‌سال دوم {active_year}", SITE_CAL_SEM2_URL)
+        try:
+            ov2 = calc.semester_overview(main_cls, active_year, 2)
+            semester_analysis["sem2"] = _serialize_semester_overview(ov2, res2["kpis"])
+        except Exception as _e:
+            print(f"  WARN sem2 overview: {_e}")
 
     if len(frames) == 2:
         cal_all = pd.concat(frames, ignore_index=True)
         res_all = calc.compare(cal_all, main_cls, cutoff=cutoff_date)
+        res_all["cutoff"] = cutoff_date
+        # جمع دقیق آمار سخت‌گیرانه (ایجاد قبل از نیمسال) دو نیمسال برای نمای کل سال
+        s1k = scopes.get("sem1", {}).get("kpis", {})
+        s2k = scopes.get("sem2", {}).get("kpis", {})
+        if s1k.get("has_created") or s2k.get("has_created"):
+            st_real = _safe_int(s1k.get("cal_strict_realized")) + _safe_int(s2k.get("cal_strict_realized"))
+            st_due = _safe_int(s1k.get("cal_strict_due")) + _safe_int(s2k.get("cal_strict_due"))
+            st_cal_tot = _safe_int(s1k.get("sem_cal_classes")) + _safe_int(s2k.get("sem_cal_classes"))
+            st_match_tot = _safe_int(s1k.get("cal_matched_total")) + _safe_int(s2k.get("cal_matched_total"))
+            st_match_ex = _safe_int(s1k.get("cal_matched_executed")) + _safe_int(s2k.get("cal_matched_executed"))
+            res_all["kpis"].update({
+                "has_created": True,
+                "sem_total_classes": _safe_int(s1k.get("sem_total_classes")) + _safe_int(s2k.get("sem_total_classes")),
+                "sem_cal_classes": st_cal_tot,
+                "cal_matched_total": st_match_tot,
+                "cal_matched_executed": st_match_ex,
+                "cal_strict_realized": st_real,
+                "cal_strict_due": st_due,
+                "cal_strict_pct": _safe_float((st_real / st_due * 100.0) if st_due > 0 else 0.0, 1),
+                "cal_file_coverage_pct": _safe_float((st_match_tot / st_cal_tot * 100.0) if st_cal_tot > 0 else 0.0, 1),
+            })
         scopes["all"] = _serialize_calendar_scope(res_all, f"کل سال {active_year} (نیم‌سال اول و دوم)", "")
     elif "sem1" in scopes:
         scopes["all"] = scopes["sem1"]
     elif "sem2" in scopes:
         scopes["all"] = scopes["sem2"]
+    return scopes, semester_analysis, sem1_codes, sem2_codes
+
+
+def _raw_employee_mask(raw_df):
+    """پرچم دقیق کارکنان مطابق report_core.ORG_COLUMNS و dashboard.py."""
+    org_cols = [c for c in rc.ORG_COLUMNS if c in raw_df.columns]
+    if not org_cols:
+        return pd.Series(True, index=raw_df.index)
+    has_org = pd.Series(False, index=raw_df.index)
+    for oc in org_cols:
+        s_oc = raw_df[oc]
+        valid_oc = s_oc.notna() & (~s_oc.astype(str).str.strip().isin(["", "nan", "None", "<NA>"]))
+        has_org = has_org | valid_oc
+    return has_org
+
+
+def _build_calendar_package(raw_active_df, active_year, cutoff_date, group_map, sem1_path, sem2_path, group_filter=None):
+    """ساخت بسته کامل تحقق تقویم دوفصلی (همه + فقط کارکنان + فقط غیرکارکنان) + نمایه فشرده کلاس‌ها."""
+    cal1 = _load_calendar_df(sem1_path, active_year, group_map)
+    cal2 = _load_calendar_df(sem2_path, active_year, group_map)
+    if cal1 is None and cal2 is None:
+        return None, set(), set()
+
+    if group_filter:
+        if cal1 is not None and "group" in cal1.columns:
+            cal1 = cal1[cal1["group"].astype(str).str.strip() == group_filter].copy()
+        if cal2 is not None and "group" in cal2.columns:
+            cal2 = cal2[cal2["group"].astype(str).str.strip() == group_filter].copy()
+
+    def _to_main(sub_raw):
+        mc = calc.main_classes(sub_raw, rc.KIND_PARTICIPANTS, group_map)
+        if group_filter and "group" in mc.columns:
+            mc = mc[mc["group"].astype(str).str.strip() == group_filter].copy()
+        return mc
+
+    main_cls = _to_main(raw_active_df)
+    scopes, semester_analysis, sem1_codes, sem2_codes = _compute_calendar_scopes(main_cls, cal1, cal2, active_year, cutoff_date)
+
+    # تفکیک دقیق تقویم بر اساس فیلتر شرکت‌کنندگان (emp = فقط کارکنان، منطبق با پیش‌فرض داشبورد گیت‌هاب؛ non = فقط غیرکارکنان)
+    by_audience = {}
+    emp_mask = _raw_employee_mask(raw_active_df)
+    for aud_key, mask in (("emp", emp_mask), ("non", ~emp_mask)):
+        sub_raw = raw_active_df[mask]
+        if len(sub_raw) == 0:
+            continue
+        mc_aud = _to_main(sub_raw)
+        a_scopes, a_sem, _, _ = _compute_calendar_scopes(mc_aud, cal1, cal2, active_year, cutoff_date)
+        by_audience[aud_key] = {"scopes": a_scopes, "semester_analysis": a_sem}
 
     # نمایه فشرده کلاس‌های سال فعال برای تست مستقیم اکسل تقویم جدید در مرورگر (بدون کد ملی)
     # state_code: 1=اجراشده/درحال‌اجرا، 2=برنامه‌ریزی‌شده، 3=لغوشده
@@ -485,9 +894,45 @@ def _build_calendar_package(raw_active_df, active_year, cutoff_date, group_map, 
         "cutoff_label": _persian_md_label(cutoff_date[5:10]),
         "default_scope": "all",
         "scopes": scopes,
+        "semester_analysis": semester_analysis,
+        "by_audience": by_audience,
         "class_index": class_index,
     }
     return pkg, sem1_codes, sem2_codes
+
+
+def _serialize_semester_overview(ov, strict_k):
+    """تبدیل خروجی semester_overview و compare_semester (ویژگی جدید نسخه گیت‌هاب v2)."""
+    by_month = []
+    bm = ov.get("by_month")
+    if bm is not None and len(bm):
+        for _, r in bm.iterrows():
+            mk = str(r.get("_mk", ""))
+            m_num = int(mk[5:7]) if re.fullmatch(r"\d{4}/\d{2}", mk) else 0
+            by_month.append({
+                "mk": mk,
+                "name": MONTH_NAMES[m_num - 1] if 1 <= m_num <= 12 else str(r.get("ماه", "")),
+                "cal_created": _safe_int(r.get("تقویمی (ایجاد قبل از نیمسال)", 0)),
+                "adhoc": _safe_int(r.get("موردی (ایجاد حین نیمسال)", 0)),
+            })
+    return {
+        "semester": int(ov["semester"]),
+        "year": int(ov["year"]),
+        "label": str(ov["label"]),
+        "total": _safe_int(ov["total"]),
+        "cal_created": _safe_int(ov["cal_created"]),
+        "adhoc": _safe_int(ov["adhoc"]),
+        "cal_share_pct": _safe_float(ov["cal_share_pct"], 1),
+        "cal_held": _safe_int(ov["cal_held"]),
+        "cal_running": _safe_int(ov["cal_running"]),
+        "cal_planned": _safe_int(ov["cal_planned"]),
+        "cal_cancelled": _safe_int(ov["cal_cancelled"]),
+        "strict_realized": _safe_int(strict_k.get("cal_strict_realized", 0)),
+        "strict_due": _safe_int(strict_k.get("cal_strict_due", 0)),
+        "strict_pct": _safe_float(strict_k.get("cal_strict_pct", 0.0), 1),
+        "file_coverage_pct": _safe_float(strict_k.get("cal_file_coverage_pct", 0.0), 1),
+        "by_month": by_month,
+    }
 
 
 def _build_deputy_calendar_summary(dep_df, active_year, cutoff_label, sem1_codes, sem2_codes):
@@ -543,7 +988,54 @@ def _build_yearly_list(years_dfs, ytd_end_md=None):
     return yearly
 
 
-def _build_bundle(active_year, active_df, all_years_dfs, ytd_end_md, scope_label, role_target, is_full=True, source_name="", calendar_pkg=None, deputy_cal=None):
+def _split_raw_by_creator(raw_df):
+    """تفکیک DataFrame خام بر اساس ستون ایجاد کننده کلاس به دو حوزه سرچشمه و دیگر حوزه‌ها."""
+    if CREATOR_COL not in raw_df.columns or len(raw_df) == 0:
+        return raw_df, raw_df.iloc[0:0].copy()
+    cr_norm = (
+        raw_df[CREATOR_COL]
+        .astype(object)
+        .where(raw_df[CREATOR_COL].notna(), "")
+        .astype(str)
+        .str.strip()
+        .str.lower()
+    )
+    mask_sc = cr_norm.isin(SARCHESHMEH_CREATOR_SET)
+    return raw_df[mask_sc].copy(), raw_df[~mask_sc].copy()
+
+
+def _build_creator_meta(active_df):
+    if "_creator_user" not in active_df.columns:
+        return {
+            "sarcheshmeh": {"label": "حوزه سرچشمه", "user_count": len(SARCHESHMEH_CREATORS), "users": list(SARCHESHMEH_CREATORS)},
+            "other": {"label": "دیگر حوزه‌ها", "user_count": 0},
+        }
+    sc_users = sorted({u for u in active_df.loc[active_df["_creator_scope"] == "sarcheshmeh", "_creator_user"].unique() if u})
+    ot_users = sorted({u for u in active_df.loc[active_df["_creator_scope"] == "other", "_creator_user"].unique() if u})
+    return {
+        "sarcheshmeh": {
+            "label": "حوزه سرچشمه",
+            "user_count": len(SARCHESHMEH_CREATORS),
+            "active_user_count": len(sc_users),
+            "users": list(SARCHESHMEH_CREATORS),
+        },
+        "other": {
+            "label": "دیگر حوزه‌ها",
+            "user_count": len(ot_users),
+            "active_user_count": len(ot_users),
+        },
+    }
+
+
+def _strip_cal_index(cal_pkg):
+    if not cal_pkg:
+        return None
+    out = dict(cal_pkg)
+    out.pop("class_index", None)
+    return out
+
+
+def _build_bundle(active_year, active_df, all_years_dfs, ytd_end_md, scope_label, role_target, is_full=True, source_name="", calendar_pkg=None, deputy_cal=None, creator_scope="sarcheshmeh", creator_label="حوزه سرچشمه", include_daily=False):
     kpis = _calc_kpis(active_df)
     monthly = _calc_monthly(active_df)
 
@@ -579,6 +1071,8 @@ def _build_bundle(active_year, active_df, all_years_dfs, ytd_end_md, scope_label
             "is_partial_year": is_partial,
             "ytd_end_md": ytd_end_md,
             "ytd_label": ytd_label,
+            "creator_scope": creator_scope,
+            "creator_label": creator_label,
             "pii_stripped": True,
         },
         "kpis": kpis,
@@ -596,22 +1090,30 @@ def _build_bundle(active_year, active_df, all_years_dfs, ytd_end_md, scope_label
         "mix": {
             "methods": _calc_grouped(active_df, "روش آموزش", top_n=10, empty_label="نامشخص"),
             "class_status": _calc_grouped(active_df, "وضعیت کلاس", top_n=10, empty_label="نامشخص"),
-            "teacher_types": _calc_grouped(active_df, "نوع استاد", top_n=5, empty_label="نامشخص"),
+            "teacher_types": _calc_teacher_types(active_df),
             "course_types": _calc_grouped(active_df, "نوع تخصصی", top_n=8, empty_label="نامشخص"),
         },
         "evaluations": _calc_evaluations(active_df),
+        "eval_matrix": _calc_eval_matrix(active_df),
+        "score_dist": _calc_score_dist(active_df),
+        "audience_summary": _calc_audience_summaries(active_df),
         "cube": _calc_cube(active_df, org_col),
     }
 
     if is_full:
-        inst_df = active_df[(active_df["استاد"] != "") & (~active_df["استاد"].str.contains("اعزام", na=False))]
-        bundle["instructors"] = _calc_grouped(inst_df, "استاد", top_n=12, empty_label="نامشخص")
+        bundle["instructors"] = _calc_teacher_details(active_df, top_n=12)
         bundle["quality"] = _calc_quality(active_df)
+        bundle["lead_time"] = _calc_lead_time(active_df)
         if calendar_pkg:
             bundle["calendar"] = calendar_pkg
     else:
         if deputy_cal:
             bundle["deputy_calendar"] = deputy_cal
+        if calendar_pkg and role_target == "hse":
+            bundle["calendar"] = calendar_pkg
+
+    if include_daily:
+        bundle["daily"] = _calc_daily_cube(active_df, org_col, bundle["cube"])
 
     return bundle
 
@@ -671,44 +1173,157 @@ def run_bundle_build(
     ytd_end_md = _detect_last_active_md(active_df, active_year)
     cutoff_date = f"{active_year}/{ytd_end_md}"
     cutoff_label = _persian_md_label(ytd_end_md)
-    print(f"Active year: {active_year} | Latest active session date: {cutoff_date} ({cutoff_label})")
+    # منطبق با dashboard.py: حذف ردیف‌های فاقد تاریخ جلسه یا جلسات آینده بعد از امروز (همه صفرساعته)
+    session_ceil = max(cutoff_date, calc.today_jalali())
+    if rc.C_SESSION in active_df.columns:
+        _ss_act = active_df[rc.C_SESSION].astype(str)
+        _keep_act = _ss_act.str.match(r"^\d{4}/\d{2}/\d{2}$") & (_ss_act <= session_ceil)
+        _dropped_n = int((~_keep_act).sum())
+        _dropped_p = float(active_df.loc[~_keep_act, rc.C_PRES].sum()) if _dropped_n else 0.0
+        if _dropped_n > 0 and _dropped_p == 0.0:
+            print(f"  Session-date filter (<= {session_ceil}): dropped {_dropped_n} blank/future zero-hour rows")
+            active_df = active_df[_keep_act].copy()
+            raw_active_df = raw_active_df.loc[active_df.index].copy()
+    print(f"Active year: {active_year} | Latest active session date: {cutoff_date} ({cutoff_label}) | Session ceiling: {session_ceil}")
 
-    # ۳) محاسبه تحقق تقویم آموزشی دوفصلی سال فعال
-    calendar_pkg, sem1_codes, sem2_codes = _build_calendar_package(
-        raw_active_df=raw_active_df,
+    # تفکیک دقیق داده‌ها به دو حوزه «ایجاد کنندگان»: حوزه سرچشمه (پیش‌فرض) و دیگر حوزه‌ها
+    active_sc = active_df[active_df["_creator_scope"] == "sarcheshmeh"]
+    active_ot = active_df[active_df["_creator_scope"] == "other"]
+    years_sc = {yr: ydf[ydf["_creator_scope"] == "sarcheshmeh"] for yr, ydf in years_dfs.items()}
+    years_ot = {yr: ydf[ydf["_creator_scope"] == "other"] for yr, ydf in years_dfs.items()}
+    raw_sc, raw_ot = _split_raw_by_creator(raw_active_df)
+    creator_meta = _build_creator_meta(active_df)
+    print(
+        f"  Creator split: sarcheshmeh={len(active_sc)} rows ({creator_meta['sarcheshmeh']['active_user_count']}/{len(SARCHESHMEH_CREATORS)} users) | "
+        f"other={len(active_ot)} rows ({creator_meta['other']['user_count']} users)"
+    )
+
+    # ۳) محاسبه تحقق تقویم آموزشی دوفصلی سال فعال (مجزا برای حوزه سرچشمه و دیگر حوزه‌ها)
+    calendar_pkg_sc, sem1_codes, sem2_codes = _build_calendar_package(
+        raw_active_df=raw_sc,
         active_year=active_year,
         cutoff_date=cutoff_date,
         group_map=group_map,
         sem1_path=cal_sem1,
         sem2_path=cal_sem2,
     )
-    if calendar_pkg:
-        for sk, sv in calendar_pkg["scopes"].items():
+    if calendar_pkg_sc:
+        for sk, sv in calendar_pkg_sc["scopes"].items():
             kp = sv["kpis"]
-            print(f"  Calendar [{sk}]: planned={kp['planned']}, due={kp['due']}, realized={kp['realized']} ({kp['pct']}%)")
+            print(f"  Calendar [sarcheshmeh/{sk}]: planned={kp['planned']}, due={kp['due']}, realized={kp['realized']} ({kp['pct']}%)")
+
+    calendar_pkg_ot = None
+    if len(raw_ot):
+        calendar_pkg_ot, _, _ = _build_calendar_package(
+            raw_active_df=raw_ot,
+            active_year=active_year,
+            cutoff_date=cutoff_date,
+            group_map=group_map,
+            sem1_path=cal_sem1,
+            sem2_path=cal_sem2,
+        )
+        calendar_pkg_ot = _strip_cal_index(calendar_pkg_ot)
 
     os.makedirs(out, exist_ok=True)
 
-    # ۴) ساخت بسته کامل (ادمین و مدیر آموزش)
-    print(f"Building bundle_full.json (active year {active_year}) ...")
+    # ۴) ساخت بسته کامل (ادمین و کاربر آموزش) — پیش‌فرض: حوزه سرچشمه + scope دیگر حوزه‌ها
+    print(f"Building bundle_full.json (active year {active_year}, default=sarcheshmeh) ...")
     full_bundle = _build_bundle(
         active_year=active_year,
-        active_df=active_df,
-        all_years_dfs=years_dfs,
+        active_df=active_sc,
+        all_years_dfs=years_sc,
         ytd_end_md=ytd_end_md,
         scope_label="کل شرکت / امور آموزش",
         role_target="manager",
         is_full=True,
         source_name=years_sources.get(active_year, ""),
-        calendar_pkg=calendar_pkg,
+        calendar_pkg=calendar_pkg_sc,
+        creator_scope="sarcheshmeh",
+        creator_label="حوزه سرچشمه",
+        include_daily=True,
     )
+    full_bundle["creator_meta"] = creator_meta
+    full_other = _build_bundle(
+        active_year=active_year,
+        active_df=active_ot,
+        all_years_dfs=years_ot,
+        ytd_end_md=ytd_end_md,
+        scope_label="کل شرکت / امور آموزش",
+        role_target="manager",
+        is_full=True,
+        source_name=years_sources.get(active_year, ""),
+        calendar_pkg=calendar_pkg_ot,
+        creator_scope="other",
+        creator_label="دیگر حوزه‌ها",
+        include_daily=True,
+    )
+    full_other["creator_meta"] = creator_meta
+    full_bundle["creator_scopes"] = {"other": full_other}
+
     full_path = os.path.join(out, "bundle_full.json")
     with open(full_path, "w", encoding="utf-8") as f:
         json.dump(full_bundle, f, ensure_ascii=False, separators=(",", ":"))
     full_kb = round(os.path.getsize(full_path) / 1024, 1)
-    print(f"  -> bundle_full.json written ({full_kb} KB)")
+    print(
+        f"  -> bundle_full.json written ({full_kb} KB) | "
+        f"SC: {full_bundle['kpis']['presence_hours']}h/{full_bundle['kpis']['total_classes']}c | "
+        f"OT: {full_other['kpis']['presence_hours']}h/{full_other['kpis']['total_classes']}c"
+    )
 
-    # ۵) ساخت بسته‌های ایزوله برای هر معاونت (مدیران بیرونی)
+    # ۴-ب) ساخت بسته ایزوله مدیر HSE (فقط دوره‌های گروه آموزشی ایمنی) — به تفکیک حوزه سرچشمه و دیگر حوزه‌ها
+    print(f"Building bundle_hse.json (ایمنی only, active year {active_year}) ...")
+    def _build_hse_scope(a_df, y_dfs, r_df, cr_scope, cr_label, keep_cal_index=True):
+        h_act = a_df[a_df["گروه آموزشی"] == "ایمنی"]
+        h_yrs = {yr: ydf[ydf["گروه آموزشی"] == "ایمنی"] for yr, ydf in y_dfs.items()}
+        h_cal = None
+        if len(r_df):
+            h_cal, _, _ = _build_calendar_package(
+                raw_active_df=r_df,
+                active_year=active_year,
+                cutoff_date=cutoff_date,
+                group_map=group_map,
+                sem1_path=cal_sem1,
+                sem2_path=cal_sem2,
+                group_filter="ایمنی",
+            )
+            if not keep_cal_index:
+                h_cal = _strip_cal_index(h_cal)
+        hb = _build_bundle(
+            active_year=active_year,
+            active_df=h_act,
+            all_years_dfs=h_yrs,
+            ytd_end_md=ytd_end_md,
+            scope_label="مدیریت ایمنی و بهداشت (HSE) — دوره‌های ایمنی",
+            role_target="hse",
+            is_full=False,
+            source_name=years_sources.get(active_year, ""),
+            calendar_pkg=h_cal,
+            creator_scope=cr_scope,
+            creator_label=cr_label,
+        )
+        hb["org_units"]["primary_label"] = "معاونت"
+        hb["org_units"]["primary"] = _calc_grouped(h_act, "معاونت", top_n=15, empty_label="سایر / غیرکارکنان")
+        hb["cube"] = _calc_cube(h_act, "معاونت")
+        hb["daily"] = _calc_daily_cube(h_act, "معاونت", hb["cube"])
+        hb["instructors"] = _calc_teacher_details(h_act, top_n=10)
+        hb["creator_meta"] = creator_meta
+        return hb
+
+    hse_bundle = _build_hse_scope(active_sc, years_sc, raw_sc, "sarcheshmeh", "حوزه سرچشمه", keep_cal_index=True)
+    hse_other = _build_hse_scope(active_ot, years_ot, raw_ot, "other", "دیگر حوزه‌ها", keep_cal_index=False)
+    hse_bundle["creator_scopes"] = {"other": hse_other}
+
+    hse_path = os.path.join(out, "bundle_hse.json")
+    with open(hse_path, "w", encoding="utf-8") as f:
+        json.dump(hse_bundle, f, ensure_ascii=False, separators=(",", ":"))
+    hse_kb = round(os.path.getsize(hse_path) / 1024, 1)
+    print(
+        f"  -> bundle_hse.json written ({hse_kb} KB) | "
+        f"SC: {hse_bundle['kpis']['presence_hours']}h/{hse_bundle['kpis']['total_classes']}c | "
+        f"OT: {hse_other['kpis']['presence_hours']}h/{hse_other['kpis']['total_classes']}c"
+    )
+
+    # ۵) ساخت بسته‌های ایزوله برای هر معاونت (پیش‌نمایش ادمین) — پیش‌فرض سرچشمه + دیگر حوزه‌ها
     dep_totals = active_df[active_df["معاونت"] != ""].groupby("معاونت")[rc.C_PRES].sum().sort_values(ascending=False)
     top_deps = dep_totals.head(int(top_deputies)).index.tolist()
 
@@ -718,27 +1333,55 @@ def run_bundle_build(
         "ytd_end_md": ytd_end_md,
         "ytd_label": cutoff_label,
         "years_available": full_bundle["meta"]["years_available"],
-        "full_bundle": {"file": "bundle_full.json", "size_kb": full_kb, "label": "کل مجتمع (ادمین / مدیر آموزش)"},
+        "creator_summary": {
+            "sarcheshmeh_users": creator_meta["sarcheshmeh"]["user_count"],
+            "other_users": creator_meta["other"]["user_count"],
+            "sarcheshmeh_classes": full_bundle["kpis"]["total_classes"],
+            "other_classes": full_other["kpis"]["total_classes"],
+        },
+        "full_bundle": {"file": "bundle_full.json", "size_kb": full_kb, "label": "کل مجتمع (ادمین / کاربر آموزش)"},
+        "hse_bundle": {"file": "bundle_hse.json", "size_kb": hse_kb, "label": "مدیر HSE (فقط دوره‌های ایمنی)"},
         "deputies": [],
     }
 
     for idx, dep_name in enumerate(top_deps, start=1):
         dep_slug = f"dep_{idx:02d}"
         fname = f"bundle_{dep_slug}.json"
-        dep_active = active_df[active_df["معاونت"] == dep_name]
-        dep_years = {yr: ydf[ydf["معاونت"] == dep_name] for yr, ydf in years_dfs.items()}
-        dep_cal = _build_deputy_calendar_summary(dep_active, active_year, cutoff_label, sem1_codes, sem2_codes)
+        dep_sc = active_sc[active_sc["معاونت"] == dep_name]
+        dep_ot = active_ot[active_ot["معاونت"] == dep_name]
+        dep_years_sc = {yr: ydf[ydf["معاونت"] == dep_name] for yr, ydf in years_sc.items()}
+        dep_years_ot = {yr: ydf[ydf["معاونت"] == dep_name] for yr, ydf in years_ot.items()}
+        dep_cal_sc = _build_deputy_calendar_summary(dep_sc, active_year, cutoff_label, sem1_codes, sem2_codes)
         dep_bundle = _build_bundle(
             active_year=active_year,
-            active_df=dep_active,
-            all_years_dfs=dep_years,
+            active_df=dep_sc,
+            all_years_dfs=dep_years_sc,
             ytd_end_md=ytd_end_md,
             scope_label=dep_name,
             role_target="external",
             is_full=False,
             source_name=years_sources.get(active_year, ""),
-            deputy_cal=dep_cal,
+            deputy_cal=dep_cal_sc,
+            creator_scope="sarcheshmeh",
+            creator_label="حوزه سرچشمه",
         )
+        dep_bundle["creator_meta"] = creator_meta
+        dep_cal_ot = _build_deputy_calendar_summary(dep_ot, active_year, cutoff_label, sem1_codes, sem2_codes)
+        dep_other = _build_bundle(
+            active_year=active_year,
+            active_df=dep_ot,
+            all_years_dfs=dep_years_ot,
+            ytd_end_md=ytd_end_md,
+            scope_label=dep_name,
+            role_target="external",
+            is_full=False,
+            source_name=years_sources.get(active_year, ""),
+            deputy_cal=dep_cal_ot,
+            creator_scope="other",
+            creator_label="دیگر حوزه‌ها",
+        )
+        dep_other["creator_meta"] = creator_meta
+        dep_bundle["creator_scopes"] = {"other": dep_other}
         fpath = os.path.join(out, fname)
         with open(fpath, "w", encoding="utf-8") as f:
             json.dump(dep_bundle, f, ensure_ascii=False, separators=(",", ":"))

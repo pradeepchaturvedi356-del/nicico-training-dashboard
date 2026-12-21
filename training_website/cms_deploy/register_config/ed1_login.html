@@ -1,0 +1,45 @@
+<div class="cu-auth-page-wrap">
+  <div class="cu-auth-page-card" id="cuServerLoginForm">
+    <div class="cu-auth-page-hero">
+      <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی آموزش" />
+      <div>
+        <h1 class="cu-auth-page-title">{logintitle}</h1>
+        <p class="cu-auth-page-sub">پورتال جامع آموزش مجتمع مس سرچشمه رفسنجان</p>
+      </div>
+    </div>
+
+    <div class="cu-auth-ldap-note">
+      همکاران محترم می‌توانند با <strong>نام کاربری شبکه سازمانی (LDAP)</strong> و رمز عبور سیستم وارد شوند.
+    </div>
+
+    <div data-cu-server-msg style="color:#b91c1c; font-size:12.5px; font-weight:700; margin-bottom:10px;">{loginmsg}</div>
+    <div data-cu-server-success style="color:#15803d; font-size:12.5px; font-weight:700; margin-bottom:10px;">{success_msg}</div>
+
+    <form action="" method="post">
+      <fieldset class="es-form-group">
+        <label class="cu-auth-label" for="username">{Username_Placeholder}</label>
+        <input type="text" class="es-form-control" autocomplete="username" dir="ltr" name="username" id="username" placeholder="{Username_Placeholder}" required="" />
+      </fieldset>
+      <fieldset class="es-form-group">
+        <label class="cu-auth-label" for="password">{Password_Placeholder}</label>
+        <input type="password" class="es-form-control" autocomplete="current-password" dir="ltr" name="password" id="password" placeholder="{Password_Placeholder}" required="" />
+      </fieldset>
+      <div class="es-form-group es-row" style="margin:14px 0;">
+        {captchahtml}
+      </div>
+      <input type="hidden" autocomplete="off" name="espritaction" id="espritaction" value="login" />
+      <button type="submit" class="cu-auth-submit">{Login_Btn}</button>
+    </form>
+
+    <div class="cu-auth-page-switch-row">
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="recoveryform" />
+        <button type="submit" id="es-recover-pass" class="cu-auth-secondary-btn">{Recover_Password}</button>
+      </form>
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="signupform" />
+        <button type="submit" id="es-signup-user" class="cu-auth-secondary-btn">{Sign_Up}</button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="cu-auth-page-wrap">
+  <div class="cu-auth-page-card">
+    <div class="cu-auth-page-hero">
+      <img src="/uploads/42/2023/May/28/traoning_logo_1.png" alt="لوگوی آموزش" />
+      <div>
+        <h1 class="cu-auth-page-title">{confirm_form_Title}</h1>
+        <p class="cu-auth-page-sub">کد تایید ارسال‌شده را وارد نمایید</p>
+      </div>
+    </div>
+
+    <div data-cu-server-msg style="color:#b91c1c; font-size:12.5px; font-weight:700; margin-bottom:10px;">{error_msg}</div>
+
+    <form action="" method="post">
+      <fieldset class="es-form-group">
+        <input type="text" autocomplete="off" dir="ltr" style="text-align:center;" name="confirmcode" id="confirmcode" required="" />
+      </fieldset>
+      <input type="hidden" autocomplete="off" name="firstname" id="firstname" value="{firstname}" />
+      <input type="hidden" autocomplete="off" name="lastname" id="lastname" value="{lastname}" />
+      <input type="hidden" autocomplete="off" name="email" id="email" value="{email}" />
+      <input type="hidden" autocomplete="off" name="tellphon" id="tellphon" value="{tellphon}" />
+      <input type="hidden" autocomplete="off" name="national_code" id="national_code" value="{national_code}" />
+      <input type="hidden" autocomplete="off" name="gender" id="gender" value="{gender}" />
+      <input type="hidden" autocomplete="off" name="username" id="username" value="{username}" />
+      <input type="hidden" autocomplete="off" name="password" id="password" value="{password}" />
+      <input type="hidden" autocomplete="off" name="repassword" id="repassword" value="{repassword}" />
+      <input type="hidden" autocomplete="off" name="codemd5" id="codemd5" value="{codemd5}" />
+      <div style="text-align:center; margin:10px 0;">
+        <h6 style="margin:0 0 6px; font-size:13px; color:#334155;">{resend_count_msg}</h6>
+        <p id="es-confirm-counter"></p>
+        <div id="es-resendcode-parent" class="es-d-none es-mb-4">{resendcode}</div>
+        <script>
+          var confirmcount = document.getElementById("rcount") ? document.getElementById("rcount").innerHTML : 0;
+          var confirmcounter = setInterval(timer, 1000);
+          function timer() {
+            confirmcount = confirmcount - 1;
+            if (confirmcount <= 0) {
+              clearInterval(confirmcounter);
+              var p = document.getElementById("es-resendcode-parent");
+              if (p) {
+                p.classList.remove("es-d-none");
+                p.innerHTML = "<button type='button' id='es-recover-pass' class='cu-auth-secondary-btn' onclick='history.back(-1)'>{resendcode}</button>";
+              }
+              return;
+            }
+            var rc = document.getElementById("rcount");
+            if (rc) rc.innerHTML = confirmcount;
+          }
+        </script>
+      </div>
+      <div class="es-form-group es-row" style="margin:14px 0;">{captchahtml}</div>
+      <input type="hidden" autocomplete="off" name="espritaction" id="espritaction" value="signup" />
+      <input type="hidden" autocomplete="off" name="username_mail_mobile" id="username_mail_mobile" value="{username_mail_mobile}" />
+      <button type="submit" class="cu-auth-submit">{submit}</button>
+    </form>
+
+    <div class="user-logout" style="margin-top:12px;">
+      <form action="" method="post">
+        <input type="hidden" autocomplete="off" name="espritaction" value="logout" />
+        <button type="submit" id="logout-btn" class="cu-auth-secondary-btn">خروج</button>
+      </form>
+    </div>
+  </div>
+</div>
